@@ -105,12 +105,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               <h3 className="font-bold text-sm text-white truncate">
                 {match.profile.name.split(' ')[0]}, {match.profile.age}
               </h3>
-              {match.profile.is_ai && (
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 text-[9px] font-semibold text-[#A78BFA]">
-                  <Sparkles className="w-2.5 h-2.5 text-[#8B5CF6]" />
-                  IA
-                </span>
-              )}
             </div>
             <p className="text-[11px] text-white/65 flex items-center gap-1.5 truncate">
               {isTyping ? (
@@ -127,7 +121,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           </div>
         </div>
 
-        {/* Saldo de Moedas + Botão de Webhook */}
+        {/* Saldo de Moedas */}
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
@@ -138,19 +132,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             <Coins className="w-3.5 h-3.5 text-amber-400" />
             <span>{coinsBalance}</span>
             <Plus className="w-3 h-3 text-amber-400" />
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenWebhookSettings}
-            title="Configurar Webhook / OpenAI LLM"
-            className={`p-2 rounded-xl border transition-all ${
-              webhookEnabled
-                ? 'bg-[#8B5CF6]/20 border-[#8B5CF6] text-[#A78BFA]'
-                : 'bg-white/5 border-white/10 text-white/70 hover:text-white'
-            }`}
-          >
-            <Webhook className="w-4 h-4" />
           </button>
         </div>
       </div>
@@ -214,16 +195,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
               <div className="flex items-center gap-1.5 mt-1 px-1 text-[10px] text-white/45">
                 <span>{msg.timestamp}</span>
-                {!isUser && msg.source === 'webhook_llm' && (
-                  <span className="text-[#A78BFA] font-medium">
-                    • via LLM Webhook
-                  </span>
-                )}
-                {!isUser && msg.source === 'mock_ai' && (
-                  <span className="text-emerald-400/80 font-medium">
-                    • Motor IA
-                  </span>
-                )}
                 {isUser && <CheckCheck className="w-3 h-3 text-[#8B5CF6]" />}
               </div>
             </motion.div>

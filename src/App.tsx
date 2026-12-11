@@ -225,7 +225,7 @@ export const App: React.FC = () => {
                           <p className="text-xs text-white/70 mt-2 max-w-xs leading-relaxed">
                             Confira também quem já curtiu você na aba{' '}
                             <strong className="text-amber-300">Curtidas</strong>{' '}
-                            ou recarregue os perfis de IA abaixo.
+                            ou recarregue os perfis abaixo.
                           </p>
 
                           <div className="flex flex-col gap-2.5 w-full mt-6">
@@ -235,7 +235,7 @@ export const App: React.FC = () => {
                               className="w-full py-3.5 px-5 rounded-2xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-[0_8px_25px_rgba(139,92,246,0.45)] transition-all"
                             >
                               <RefreshCw className="w-4 h-4" />
-                              <span>Recarregar Perfis IA</span>
+                              <span>Recarregar Perfis</span>
                             </button>
 
                             <button

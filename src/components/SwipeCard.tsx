@@ -162,19 +162,12 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
         ))}
       </div>
 
-      {/* Cabeçalho do Card: Distância & Status IA */}
+      {/* Cabeçalho do Card: Distância */}
       <div className="absolute top-7 left-4 right-4 z-20 flex items-center justify-between">
         <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D1117]/65 backdrop-blur-md border border-white/10 text-xs font-medium text-white/90">
           <MapPin className="w-3.5 h-3.5 text-[#A78BFA]" />
           <span>a {profile.distance} km de você</span>
         </div>
-
-        {profile.is_ai && (
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1A241E]/85 backdrop-blur-md border border-[#8B5CF6]/45 text-[11px] font-semibold text-white shadow-[0_0_15px_rgba(139,92,246,0.3)]">
-            <Sparkles className="w-3 h-3 text-[#A78BFA]" />
-            <span>IA Ativa</span>
-          </div>
-        )}
       </div>
 
       {/* Zonas Laterais de Toque para Trocar de Foto (centro livre para abrir o perfil) */}

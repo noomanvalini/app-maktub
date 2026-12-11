@@ -35,19 +35,6 @@ export const ChatList: React.FC<ChatListProps> = ({
               {matches.length}
             </span>
           </div>
-
-          <button
-            type="button"
-            onClick={onOpenWebhookSettings}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all ${
-              webhookEnabled
-                ? 'bg-[#8B5CF6]/20 border-[#8B5CF6] text-white shadow-[0_0_12px_rgba(139,92,246,0.35)]'
-                : 'bg-white/5 border-white/10 text-white/70 hover:text-white'
-            }`}
-          >
-            <Webhook className="w-3 h-3 text-[#8B5CF6]" />
-            <span>{webhookEnabled ? 'Webhook LLM Ativo' : 'LLM / Webhook'}</span>
-          </button>
         </div>
 
         {/* Carrossel Horizontal de Stories (Matches) */}
@@ -72,16 +59,6 @@ export const ChatList: React.FC<ChatListProps> = ({
                       className="w-full h-full object-cover"
                     />
                   </div>
-
-                  {/* Badge IA / Status */}
-                  {match.profile.is_ai && (
-                    <span
-                      title="Perfil IA Ativo"
-                      className="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#0D1117] border border-[#8B5CF6]/60 flex items-center justify-center shadow"
-                    >
-                      <Sparkles className="w-2.5 h-2.5 text-[#8B5CF6]" />
-                    </span>
-                  )}
 
                   {/* Indicador Online / Digitando */}
                   <span
@@ -122,9 +99,6 @@ export const ChatList: React.FC<ChatListProps> = ({
           <h3 className="text-xs font-bold uppercase tracking-wider text-white/70">
             Conversas Recentes
           </h3>
-          <span className="text-[11px] text-white/45">
-            Motor IA Cold-Start • Resposta 2–3s
-          </span>
         </div>
 
         {matches.length === 0 ? (
@@ -136,7 +110,7 @@ export const ChatList: React.FC<ChatListProps> = ({
               Nenhum match ainda
             </h4>
             <p className="text-xs text-white/70 mt-1 max-w-xs">
-              Deslize para a direita na tela Discovery para dar match instantâneo com nossos perfis controlados por IA.
+              Deslize para a direita na tela Discovery para dar match instantâneo e iniciar uma conversa.
             </p>
             <button
               type="button"
@@ -179,11 +153,6 @@ export const ChatList: React.FC<ChatListProps> = ({
                       <span className="font-bold text-sm text-white truncate">
                         {match.profile.name}
                       </span>
-                      {match.profile.is_ai && (
-                        <span className="px-1.5 py-0.5 rounded-md bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 text-[10px] font-semibold text-[#A78BFA] shrink-0">
-                          IA
-                        </span>
-                      )}
                     </div>
                     <span className="text-[11px] text-white/50 shrink-0">
                       {lastMessage ? lastMessage.timestamp : match.matchedAt}

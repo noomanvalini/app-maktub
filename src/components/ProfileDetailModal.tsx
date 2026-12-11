@@ -133,12 +133,6 @@ export const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   Online agora
                 </span>
-                {profile.is_ai && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#8B5CF6]/25 backdrop-blur-md border border-[#8B5CF6]/45 text-[11px] font-semibold text-[#C4B5FD]">
-                    <Sparkles className="w-3 h-3 text-[#A78BFA]" />
-                    IA Ativa
-                  </span>
-                )}
               </div>
               <h2 className="text-2xl font-extrabold tracking-tight text-white flex items-baseline gap-2">
                 <span>{profile.name}</span>

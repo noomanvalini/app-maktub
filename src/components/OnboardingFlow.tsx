@@ -258,15 +258,10 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                 MAKTUB
               </span>
               <span className="text-[10px] text-[#A78BFA] font-semibold">
-                AI-Powered Dating MVP
+                O que é para ser, será seu
               </span>
             </div>
           </div>
-
-          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full glass-olive text-[11px] font-semibold text-white/90 border border-white/10">
-            <Sparkles className="w-3 h-3 text-[#8B5CF6]" />
-            Cold-Start Engine
-          </span>
         </div>
 
         {/* Visual Central com Preview de Cards IA */}
@@ -306,8 +301,8 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                 <p className="text-xs font-bold text-white truncate">
                   {AI_PROFILES_SEED[0].name.split(' ')[0]}, {AI_PROFILES_SEED[0].age}
                 </p>
-                <span className="text-[9px] text-[#A78BFA] font-semibold flex items-center gap-0.5">
-                  <Sparkles className="w-2.5 h-2.5" /> IA Online
+                <span className="text-[9px] text-emerald-400 font-semibold flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Online
                 </span>
               </div>
             </motion.div>
@@ -672,7 +667,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                 <div className="flex items-center justify-between text-[11px] text-white/50">
                   <span>2 km (Vizinhança)</span>
                   <span className="text-emerald-400 font-semibold">
-                    {matchingProfilesCount} perfis IA neste raio
+                    {matchingProfilesCount} perfis neste raio
                   </span>
                   <span>100 km</span>
                 </div>
