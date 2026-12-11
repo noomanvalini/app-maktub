@@ -31,7 +31,7 @@ export const ChatList: React.FC<ChatListProps> = ({
             <h2 className="text-xs font-bold uppercase tracking-wider text-white/80">
               Seus Matches
             </h2>
-            <span className="px-2 py-0.5 text-[11px] font-bold rounded-full bg-[#3B82F6]/20 text-[#60A5FA] border border-[#3B82F6]/30">
+            <span className="px-2 py-0.5 text-[11px] font-bold rounded-full bg-[#8B5CF6]/20 text-[#A78BFA] border border-[#8B5CF6]/30">
               {matches.length}
             </span>
           </div>
@@ -41,11 +41,11 @@ export const ChatList: React.FC<ChatListProps> = ({
             onClick={onOpenWebhookSettings}
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all ${
               webhookEnabled
-                ? 'bg-[#3B82F6]/20 border-[#3B82F6] text-white shadow-[0_0_12px_rgba(59,130,246,0.35)]'
+                ? 'bg-[#8B5CF6]/20 border-[#8B5CF6] text-white shadow-[0_0_12px_rgba(139,92,246,0.35)]'
                 : 'bg-white/5 border-white/10 text-white/70 hover:text-white'
             }`}
           >
-            <Webhook className="w-3 h-3 text-[#3B82F6]" />
+            <Webhook className="w-3 h-3 text-[#8B5CF6]" />
             <span>{webhookEnabled ? 'Webhook LLM Ativo' : 'LLM / Webhook'}</span>
           </button>
         </div>
@@ -64,7 +64,7 @@ export const ChatList: React.FC<ChatListProps> = ({
                 onClick={() => onSelectMatch(match.id)}
                 className="flex flex-col items-center shrink-0 group focus:outline-none"
               >
-                <div className="relative p-[2.5px] rounded-full bg-gradient-to-tr from-[#3B82F6] via-[#4C6B57] to-[#60A5FA] shadow-[0_0_18px_rgba(59,130,246,0.35)] group-hover:scale-105 transition-transform">
+                <div className="relative p-[2.5px] rounded-full bg-gradient-to-tr from-[#8B5CF6] via-[#4C6B57] to-[#A78BFA] shadow-[0_0_18px_rgba(139,92,246,0.35)] group-hover:scale-105 transition-transform">
                   <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-[#0D1117] bg-[#131820]">
                     <img
                       src={match.profile.photos[0]}
@@ -77,9 +77,9 @@ export const ChatList: React.FC<ChatListProps> = ({
                   {match.profile.is_ai && (
                     <span
                       title="Perfil IA Ativo"
-                      className="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#0D1117] border border-[#3B82F6]/60 flex items-center justify-center shadow"
+                      className="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#0D1117] border border-[#8B5CF6]/60 flex items-center justify-center shadow"
                     >
-                      <Sparkles className="w-2.5 h-2.5 text-[#3B82F6]" />
+                      <Sparkles className="w-2.5 h-2.5 text-[#8B5CF6]" />
                     </span>
                   )}
 
@@ -87,7 +87,7 @@ export const ChatList: React.FC<ChatListProps> = ({
                   <span
                     className={`absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full border-2 border-[#0D1117] ${
                       isTyping
-                        ? 'bg-[#3B82F6] animate-ping'
+                        ? 'bg-[#8B5CF6] animate-ping'
                         : 'bg-emerald-400'
                     }`}
                   />
@@ -106,8 +106,8 @@ export const ChatList: React.FC<ChatListProps> = ({
             onClick={onGoToDiscovery}
             className="flex flex-col items-center shrink-0 group focus:outline-none"
           >
-            <div className="w-[68px] h-[68px] rounded-full border border-dashed border-white/25 hover:border-[#3B82F6] bg-white/5 flex items-center justify-center transition-colors">
-              <Compass className="w-6 h-6 text-[#3B82F6] group-hover:rotate-45 transition-transform" />
+            <div className="w-[68px] h-[68px] rounded-full border border-dashed border-white/25 hover:border-[#8B5CF6] bg-white/5 flex items-center justify-center transition-colors">
+              <Compass className="w-6 h-6 text-[#8B5CF6] group-hover:rotate-45 transition-transform" />
             </div>
             <span className="mt-1.5 text-xs font-medium text-white/60 group-hover:text-white">
               Explorar
@@ -129,8 +129,8 @@ export const ChatList: React.FC<ChatListProps> = ({
 
         {matches.length === 0 ? (
           <div className="flex flex-col items-center justify-center text-center py-14 px-6 rounded-3xl glass-olive border border-white/10 mt-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#3B82F6]/20 border border-[#3B82F6]/40 flex items-center justify-center mb-3">
-              <MessageSquareHeart className="w-6 h-6 text-[#3B82F6]" />
+            <div className="w-12 h-12 rounded-2xl bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 flex items-center justify-center mb-3">
+              <MessageSquareHeart className="w-6 h-6 text-[#8B5CF6]" />
             </div>
             <h4 className="text-base font-bold text-white">
               Nenhum match ainda
@@ -141,7 +141,7 @@ export const ChatList: React.FC<ChatListProps> = ({
             <button
               type="button"
               onClick={onGoToDiscovery}
-              className="mt-4 px-5 py-2.5 rounded-xl bg-[#3B82F6] text-xs font-bold text-white shadow-[0_0_20px_rgba(59,130,246,0.4)]"
+              className="mt-4 px-5 py-2.5 rounded-xl bg-[#8B5CF6] text-xs font-bold text-white shadow-[0_0_20px_rgba(139,92,246,0.4)]"
             >
               Ir para Discovery
             </button>
@@ -159,10 +159,10 @@ export const ChatList: React.FC<ChatListProps> = ({
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 onClick={() => onSelectMatch(match.id)}
-                className="w-full flex items-center gap-3.5 p-3 rounded-2xl glass-olive hover:border-[#3B82F6]/50 transition-all text-left group relative overflow-hidden"
+                className="w-full flex items-center gap-3.5 p-3 rounded-2xl glass-olive hover:border-[#8B5CF6]/50 transition-all text-left group relative overflow-hidden"
               >
                 {/* Ponto de luz radial discreto no card de conversa */}
-                <div className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#3B82F6]/10 blur-xl pointer-events-none group-hover:bg-[#3B82F6]/25 transition-all" />
+                <div className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#8B5CF6]/10 blur-xl pointer-events-none group-hover:bg-[#8B5CF6]/25 transition-all" />
 
                 <div className="relative shrink-0">
                   <img
@@ -180,7 +180,7 @@ export const ChatList: React.FC<ChatListProps> = ({
                         {match.profile.name}
                       </span>
                       {match.profile.is_ai && (
-                        <span className="px-1.5 py-0.5 rounded-md bg-[#3B82F6]/15 border border-[#3B82F6]/30 text-[10px] font-semibold text-[#60A5FA] shrink-0">
+                        <span className="px-1.5 py-0.5 rounded-md bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 text-[10px] font-semibold text-[#A78BFA] shrink-0">
                           IA
                         </span>
                       )}
@@ -192,11 +192,11 @@ export const ChatList: React.FC<ChatListProps> = ({
 
                   <div className="mt-1 flex items-center justify-between gap-2">
                     {isTyping ? (
-                      <span className="text-xs font-medium text-[#60A5FA] flex items-center gap-1.5">
+                      <span className="text-xs font-medium text-[#A78BFA] flex items-center gap-1.5">
                         <span className="inline-flex gap-1">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] animate-bounce" />
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] animate-bounce [animation-delay:150ms]" />
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] animate-bounce [animation-delay:300ms]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6] animate-bounce" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6] animate-bounce [animation-delay:150ms]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6] animate-bounce [animation-delay:300ms]" />
                         </span>
                         Digitando resposta...
                       </span>
@@ -212,13 +212,13 @@ export const ChatList: React.FC<ChatListProps> = ({
                         {lastMessage.text}
                       </p>
                     ) : (
-                      <p className="text-xs text-[#60A5FA] font-medium">
+                      <p className="text-xs text-[#A78BFA] font-medium">
                         Novo match! Quebre o gelo ✨
                       </p>
                     )}
 
                     {match.unreadCount > 0 && !isTyping && (
-                      <span className="w-5 h-5 rounded-full bg-[#3B82F6] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 shadow-[0_0_12px_#3B82F6]">
+                      <span className="w-5 h-5 rounded-full bg-[#8B5CF6] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 shadow-[0_0_12px_#8B5CF6]">
                         {match.unreadCount}
                       </span>
                     )}

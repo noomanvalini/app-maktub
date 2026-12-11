@@ -24,6 +24,8 @@ import { ChatWindow } from './components/ChatWindow';
 import { OnboardingFlow } from './components/OnboardingFlow';
 import { LikesLockScreen } from './components/LikesLockScreen';
 import { PlansAndWalletModal } from './components/PlansAndWalletModal';
+import { ProfileDetailModal } from './components/ProfileDetailModal';
+import { Profile } from './types/dating';
 
 export const App: React.FC = () => {
   const {
@@ -63,6 +65,8 @@ export const App: React.FC = () => {
   } = useDatingStore();
 
   const [showWebhookModal, setShowWebhookModal] = useState(false);
+  const [selectedProfileDetail, setSelectedProfileDetail] =
+    useState<Profile | null>(null);
 
   const totalUnread = matches.reduce((acc, m) => acc + m.unreadCount, 0);
   const topProfile = profilesQueue[0];
@@ -80,7 +84,7 @@ export const App: React.FC = () => {
   return (
     <div className="min-h-[100dvh] w-full bg-[#0D1117] text-white flex items-center justify-center relative overflow-hidden">
       {/* Ambient Radial Light Points no Desktop */}
-      <div className="hidden md:block absolute top-10 left-1/4 w-96 h-96 rounded-full bg-[#3B82F6]/10 blur-[130px] pointer-events-none" />
+      <div className="hidden md:block absolute top-10 left-1/4 w-96 h-96 rounded-full bg-[#8B5CF6]/10 blur-[130px] pointer-events-none" />
       <div className="hidden md:block absolute bottom-10 right-1/4 w-96 h-96 rounded-full bg-[#2F4536]/25 blur-[130px] pointer-events-none" />
 
       {/* Container Mobile-First */}
@@ -97,7 +101,7 @@ export const App: React.FC = () => {
             {!(activeTab === 'chat' && selectedMatch) && (
               <header className="px-4 pt-3.5 pb-2.5 flex items-center justify-between border-b border-white/5 bg-[#0D1117]/90 backdrop-blur-md z-30">
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#3B82F6] to-[#1D4ED8] flex items-center justify-center shadow-[0_0_20px_rgba(59,130,246,0.5)] shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9] flex items-center justify-center shadow-[0_0_20px_rgba(139,92,246,0.5)] shrink-0">
                     <Flame className="w-4 h-4 text-white fill-white" />
                   </div>
                   <div className="min-w-0">
@@ -112,7 +116,7 @@ export const App: React.FC = () => {
                       )}
                     </div>
                     <p className="text-[10px] text-white/55 font-medium flex items-center gap-1 truncate">
-                      <MapPin className="w-2.5 h-2.5 text-[#3B82F6] shrink-0" />
+                      <MapPin className="w-2.5 h-2.5 text-[#8B5CF6] shrink-0" />
                       <span className="truncate">
                         {userProfile.city || 'Brasil'} •{' '}
                         {userProfile.searchRadiusKm} km
@@ -146,10 +150,10 @@ export const App: React.FC = () => {
                       <img
                         src={userProfile.photos[0]}
                         alt={userProfile.name}
-                        className="w-5 h-5 rounded-full object-cover border border-[#3B82F6]"
+                        className="w-5 h-5 rounded-full object-cover border border-[#8B5CF6]"
                       />
                     ) : (
-                      <UserCheck className="w-3.5 h-3.5 text-[#3B82F6]" />
+                      <UserCheck className="w-3.5 h-3.5 text-[#8B5CF6]" />
                     )}
                     <span className="max-w-[58px] truncate text-[11px]">
                       {userProfile.name || 'Perfil'}
@@ -162,7 +166,7 @@ export const App: React.FC = () => {
                     title="Configurar Integração LLM / Webhook"
                     className={`p-1.5 rounded-xl border transition-all ${
                       webhookConfig.enabled
-                        ? 'bg-[#3B82F6]/20 border-[#3B82F6] text-[#60A5FA]'
+                        ? 'bg-[#8B5CF6]/20 border-[#8B5CF6] text-[#A78BFA]'
                         : 'bg-white/5 border-white/10 text-white/75 hover:text-white'
                     }`}
                   >
@@ -189,6 +193,7 @@ export const App: React.FC = () => {
                               isTopCard={index === 0}
                               stackIndex={index}
                               onSwipe={swipeProfile}
+                              onOpenProfile={(p) => setSelectedProfileDetail(p)}
                             />
                           ))
                       ) : (
@@ -198,9 +203,9 @@ export const App: React.FC = () => {
                           animate={{ opacity: 1, scale: 1 }}
                           className="w-full h-full rounded-[28px] glass-olive border border-white/10 flex flex-col items-center justify-center p-8 text-center relative overflow-hidden"
                         >
-                          <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full bg-[#3B82F6]/20 blur-3xl pointer-events-none" />
-                          <div className="w-16 h-16 rounded-2xl bg-[#3B82F6]/20 border border-[#3B82F6]/40 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(59,130,246,0.35)]">
-                            <Sparkles className="w-8 h-8 text-[#3B82F6]" />
+                          <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full bg-[#8B5CF6]/20 blur-3xl pointer-events-none" />
+                          <div className="w-16 h-16 rounded-2xl bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(139,92,246,0.35)]">
+                            <Sparkles className="w-8 h-8 text-[#8B5CF6]" />
                           </div>
                           <h3 className="text-xl font-extrabold text-white">
                             Você viu todos os perfis da fila!
@@ -215,7 +220,7 @@ export const App: React.FC = () => {
                             <button
                               type="button"
                               onClick={resetDiscoveryQueue}
-                              className="w-full py-3.5 px-5 rounded-2xl bg-[#3B82F6] hover:bg-[#2563EB] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-[0_8px_25px_rgba(59,130,246,0.45)] transition-all"
+                              className="w-full py-3.5 px-5 rounded-2xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-[0_8px_25px_rgba(139,92,246,0.45)] transition-all"
                             >
                               <RefreshCw className="w-4 h-4" />
                               <span>Recarregar Perfis IA</span>
@@ -258,12 +263,12 @@ export const App: React.FC = () => {
                         <X className="w-7 h-7 stroke-[2.5]" />
                       </button>
 
-                      {/* Like (Swipe Direita - Electric Blue #3B82F6) */}
+                      {/* Like (Swipe Direita - Electric Blue #8B5CF6) */}
                       <button
                         type="button"
                         onClick={() => swipeProfile(topProfile.id, 'right')}
                         aria-label="Curtir perfil"
-                        className="w-16 h-16 p-4 rounded-full bg-[#3B82F6] hover:bg-[#2563EB] text-white flex items-center justify-center shadow-[0_0_30px_rgba(59,130,246,0.65)] transition-all active:scale-90"
+                        className="w-16 h-16 p-4 rounded-full bg-[#8B5CF6] hover:bg-[#7C3AED] text-white flex items-center justify-center shadow-[0_0_30px_rgba(139,92,246,0.65)] transition-all active:scale-90"
                       >
                         <Heart className="w-7 h-7 fill-white" />
                       </button>
@@ -326,14 +331,14 @@ export const App: React.FC = () => {
                 onClick={() => setActiveTab('discovery')}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold transition-all ${
                   activeTab === 'discovery'
-                    ? 'bg-[#3B82F6]/20 text-white border border-[#3B82F6]/50 shadow-[0_0_20px_rgba(59,130,246,0.25)]'
+                    ? 'bg-[#8B5CF6]/20 text-white border border-[#8B5CF6]/50 shadow-[0_0_20px_rgba(139,92,246,0.25)]'
                     : 'text-white/55 hover:text-white'
                 }`}
               >
                 <Flame
                   className={`w-4 h-4 ${
                     activeTab === 'discovery'
-                      ? 'text-[#3B82F6] fill-[#3B82F6]'
+                      ? 'text-[#8B5CF6] fill-[#8B5CF6]'
                       : ''
                   }`}
                 />
@@ -370,20 +375,20 @@ export const App: React.FC = () => {
                 }}
                 className={`relative flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold transition-all ${
                   activeTab === 'chat'
-                    ? 'bg-[#3B82F6]/20 text-white border border-[#3B82F6]/50 shadow-[0_0_20px_rgba(59,130,246,0.25)]'
+                    ? 'bg-[#8B5CF6]/20 text-white border border-[#8B5CF6]/50 shadow-[0_0_20px_rgba(139,92,246,0.25)]'
                     : 'text-white/55 hover:text-white'
                 }`}
               >
                 <MessageCircle
                   className={`w-4 h-4 ${
                     activeTab === 'chat'
-                      ? 'text-[#3B82F6] fill-[#3B82F6]/20'
+                      ? 'text-[#8B5CF6] fill-[#8B5CF6]/20'
                       : ''
                   }`}
                 />
                 <span>Chat</span>
                 {totalUnread > 0 && (
-                  <span className="px-1.5 py-0.5 rounded-full bg-[#3B82F6] text-[10px] font-extrabold text-white shadow-[0_0_10px_#3B82F6]">
+                  <span className="px-1.5 py-0.5 rounded-full bg-[#8B5CF6] text-[10px] font-extrabold text-white shadow-[0_0_10px_#8B5CF6]">
                     {totalUnread}
                   </span>
                 )}
@@ -391,6 +396,13 @@ export const App: React.FC = () => {
             </nav>
           </>
         )}
+
+        {/* Modal de Detalhes Completos do Perfil (ao clicar na foto) */}
+        <ProfileDetailModal
+          profile={selectedProfileDetail}
+          onClose={() => setSelectedProfileDetail(null)}
+          onSwipe={swipeProfile}
+        />
 
         {/* Modal de Novo Match */}
         <MatchModal
@@ -431,7 +443,7 @@ export const App: React.FC = () => {
               >
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
-                    <Webhook className="w-4 h-4 text-[#3B82F6]" />
+                    <Webhook className="w-4 h-4 text-[#8B5CF6]" />
                     <h3 className="text-sm font-extrabold text-white">
                       Motor IA & Webhook LLM
                     </h3>
@@ -447,7 +459,7 @@ export const App: React.FC = () => {
 
                 <p className="text-xs text-white/70 leading-relaxed mb-4">
                   Por padrão, os perfis com{' '}
-                  <code className="text-[#60A5FA]">is_ai: true</code> utilizam o
+                  <code className="text-[#A78BFA]">is_ai: true</code> utilizam o
                   simulador contextual integrado com delay realista de{' '}
                   <strong>2 a 3 segundos</strong>. Você também pode ativar um
                   Webhook externo ou a API da OpenAI abaixo:
@@ -464,7 +476,7 @@ export const App: React.FC = () => {
                       onChange={(e) =>
                         updateWebhookConfig({ enabled: e.target.checked })
                       }
-                      className="w-4 h-4 accent-[#3B82F6]"
+                      className="w-4 h-4 accent-[#8B5CF6]"
                     />
                   </label>
 
@@ -479,7 +491,7 @@ export const App: React.FC = () => {
                         updateWebhookConfig({ endpointUrl: e.target.value })
                       }
                       placeholder="https://api.openai.com/v1/chat/completions"
-                      className="w-full px-3 py-2 rounded-xl bg-[#0D1117] border border-white/15 text-xs text-white focus:border-[#3B82F6] focus:outline-none"
+                      className="w-full px-3 py-2 rounded-xl bg-[#0D1117] border border-white/15 text-xs text-white focus:border-[#8B5CF6] focus:outline-none"
                     />
                   </div>
 
@@ -494,7 +506,7 @@ export const App: React.FC = () => {
                         updateWebhookConfig({ apiKey: e.target.value })
                       }
                       placeholder="sk-..."
-                      className="w-full px-3 py-2 rounded-xl bg-[#0D1117] border border-white/15 text-xs text-white focus:border-[#3B82F6] focus:outline-none"
+                      className="w-full px-3 py-2 rounded-xl bg-[#0D1117] border border-white/15 text-xs text-white focus:border-[#8B5CF6] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -502,7 +514,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowWebhookModal(false)}
-                  className="mt-5 w-full py-2.5 rounded-xl bg-[#3B82F6] hover:bg-[#2563EB] text-xs font-bold text-white shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all"
+                  className="mt-5 w-full py-2.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-xs font-bold text-white shadow-[0_0_20px_rgba(139,92,246,0.4)] transition-all"
                 >
                   Salvar & Voltar
                 </button>

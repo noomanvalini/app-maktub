@@ -46,7 +46,7 @@ export const MatchModal: React.FC<MatchModalProps> = ({
         className="fixed inset-0 z-50 flex items-center justify-center p-5 bg-[#0D1117]/90 backdrop-blur-xl"
       >
         {/* Pontos de Luz Radiais de Celebração */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-[#3B82F6]/30 blur-3xl pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-[#8B5CF6]/30 blur-3xl pointer-events-none" />
         <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-[#2F4536]/60 blur-3xl pointer-events-none" />
 
         <motion.div
@@ -57,11 +57,11 @@ export const MatchModal: React.FC<MatchModalProps> = ({
           className="relative w-full max-w-sm rounded-3xl p-6 text-center glass-olive border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.95)] overflow-hidden"
         >
           {/* Luz radial de topo */}
-          <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-28 bg-[#3B82F6]/35 blur-2xl pointer-events-none" />
+          <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-28 bg-[#8B5CF6]/35 blur-2xl pointer-events-none" />
 
           {/* Badge de Match Instantâneo IA */}
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#3B82F6]/15 border border-[#3B82F6]/40 text-xs font-semibold text-[#60A5FA] mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[#3B82F6]" />
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#8B5CF6]/15 border border-[#8B5CF6]/40 text-xs font-semibold text-[#A78BFA] mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-[#8B5CF6]" />
             <span>Maktub • Sintonia Instantânea</span>
           </div>
 
@@ -103,7 +103,7 @@ export const MatchModal: React.FC<MatchModalProps> = ({
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.28, type: 'spring', stiffness: 360 }}
-              className="z-20 -mx-3 w-11 h-11 rounded-full bg-[#3B82F6] flex items-center justify-center shadow-[0_0_24px_#3B82F6] border-2 border-[#0D1117]"
+              className="z-20 -mx-3 w-11 h-11 rounded-full bg-[#8B5CF6] flex items-center justify-center shadow-[0_0_24px_#8B5CF6] border-2 border-[#0D1117]"
             >
               <Sparkles className="w-5 h-5 text-white" />
             </motion.div>
@@ -112,7 +112,7 @@ export const MatchModal: React.FC<MatchModalProps> = ({
               initial={{ x: 50, rotate: 14, opacity: 0 }}
               animate={{ x: -10, rotate: 6, opacity: 1 }}
               transition={{ delay: 0.14, type: 'spring', stiffness: 220 }}
-              className="w-28 h-28 rounded-2xl overflow-hidden border-2 border-[#3B82F6] shadow-[0_0_30px_rgba(59,130,246,0.35)]"
+              className="w-28 h-28 rounded-2xl overflow-hidden border-2 border-[#8B5CF6] shadow-[0_0_30px_rgba(139,92,246,0.35)]"
             >
               <img
                 src={profile.photos[0]}
@@ -134,7 +134,7 @@ export const MatchModal: React.FC<MatchModalProps> = ({
 
           {/* Campo rápido de Quebra-Gelo */}
           <form onSubmit={handleQuickSend} className="mb-3">
-            <div className="flex items-center gap-2 bg-[#0D1117]/85 border border-white/15 focus-within:border-[#3B82F6] rounded-2xl p-1.5 pl-3.5 transition-colors">
+            <div className="flex items-center gap-2 bg-[#0D1117]/85 border border-white/15 focus-within:border-[#8B5CF6] rounded-2xl p-1.5 pl-3.5 transition-colors">
               <input
                 type="text"
                 value={quickText}
@@ -144,7 +144,7 @@ export const MatchModal: React.FC<MatchModalProps> = ({
               />
               <button
                 type="submit"
-                className="p-2.5 rounded-xl bg-[#3B82F6] hover:bg-[#2563EB] text-white transition-all shadow-[0_0_16px_rgba(59,130,246,0.5)]"
+                className="p-2.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white transition-all shadow-[0_0_16px_rgba(139,92,246,0.5)]"
                 aria-label="Enviar mensagem"
               >
                 <Send className="w-4 h-4" />
@@ -157,7 +157,7 @@ export const MatchModal: React.FC<MatchModalProps> = ({
             <button
               type="button"
               onClick={() => onOpenChat(profile.id)}
-              className="w-full py-3.5 px-4 rounded-2xl bg-[#3B82F6] hover:bg-[#2563EB] active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-[0_8px_28px_rgba(59,130,246,0.45)] transition-all"
+              className="w-full py-3.5 px-4 rounded-2xl bg-[#8B5CF6] hover:bg-[#7C3AED] active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-[0_8px_28px_rgba(139,92,246,0.45)] transition-all"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Abrir Conversa Agora</span>

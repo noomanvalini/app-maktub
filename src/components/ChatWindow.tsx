@@ -76,7 +76,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   return (
     <div className="flex flex-col h-full bg-[#0D1117] relative overflow-hidden">
       {/* Pontos de Luz Radiais de Fundo */}
-      <div className="absolute -top-20 right-0 w-64 h-64 rounded-full bg-[#3B82F6]/15 blur-3xl pointer-events-none" />
+      <div className="absolute -top-20 right-0 w-64 h-64 rounded-full bg-[#8B5CF6]/15 blur-3xl pointer-events-none" />
       <div className="absolute bottom-16 -left-16 w-64 h-64 rounded-full bg-[#2F4536]/35 blur-3xl pointer-events-none" />
 
       {/* Header da Janela de Chat */}
@@ -95,7 +95,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             <img
               src={match.profile.photos[0]}
               alt={match.profile.name}
-              className="w-10 h-10 rounded-2xl object-cover border border-[#3B82F6]/50"
+              className="w-10 h-10 rounded-2xl object-cover border border-[#8B5CF6]/50"
             />
             <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#0D1117]" />
           </div>
@@ -106,20 +106,20 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 {match.profile.name.split(' ')[0]}, {match.profile.age}
               </h3>
               {match.profile.is_ai && (
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#3B82F6]/20 border border-[#3B82F6]/40 text-[9px] font-semibold text-[#60A5FA]">
-                  <Sparkles className="w-2.5 h-2.5 text-[#3B82F6]" />
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 text-[9px] font-semibold text-[#A78BFA]">
+                  <Sparkles className="w-2.5 h-2.5 text-[#8B5CF6]" />
                   IA
                 </span>
               )}
             </div>
             <p className="text-[11px] text-white/65 flex items-center gap-1.5 truncate">
               {isTyping ? (
-                <span className="text-[#60A5FA] font-semibold">
+                <span className="text-[#A78BFA] font-semibold">
                   Digitando...
                 </span>
               ) : (
                 <>
-                  <MapPin className="w-3 h-3 text-[#3B82F6] shrink-0" />
+                  <MapPin className="w-3 h-3 text-[#8B5CF6] shrink-0" />
                   <span>{match.profile.distance} km</span>
                 </>
               )}
@@ -146,7 +146,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             title="Configurar Webhook / OpenAI LLM"
             className={`p-2 rounded-xl border transition-all ${
               webhookEnabled
-                ? 'bg-[#3B82F6]/20 border-[#3B82F6] text-[#60A5FA]'
+                ? 'bg-[#8B5CF6]/20 border-[#8B5CF6] text-[#A78BFA]'
                 : 'bg-white/5 border-white/10 text-white/70 hover:text-white'
             }`}
           >
@@ -163,7 +163,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             Você deu match com{' '}
             <span className="font-bold text-white">{match.profile.name}</span>
           </p>
-          <p className="text-[11px] text-[#60A5FA] mt-0.5">
+          <p className="text-[11px] text-[#A78BFA] mt-0.5">
             Envie um presente (Flores, Bombom, Vinho...) para surpreender! 🎁
           </p>
         </div>
@@ -183,7 +183,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             >
               {msg.gift ? (
                 /* Card Especial de Presente Enviado */
-                <div className="max-w-[85%] rounded-2xl p-3.5 bg-gradient-to-br from-amber-500/25 via-[#1A241E] to-[#3B82F6]/30 border border-amber-400/50 shadow-[0_10px_30px_rgba(251,191,36,0.2)] flex items-center gap-3">
+                <div className="max-w-[85%] rounded-2xl p-3.5 bg-gradient-to-br from-amber-500/25 via-[#1A241E] to-[#8B5CF6]/30 border border-amber-400/50 shadow-[0_10px_30px_rgba(251,191,36,0.2)] flex items-center gap-3">
                   <div className="w-12 h-12 rounded-2xl bg-[#0D1117]/80 border border-amber-400/40 flex items-center justify-center text-3xl shrink-0">
                     {msg.gift.emoji}
                   </div>
@@ -204,7 +204,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 <div
                   className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-lg ${
                     isUser
-                      ? 'bg-[#3B82F6] text-white rounded-br-xs shadow-[0_8px_24px_rgba(59,130,246,0.3)]'
+                      ? 'bg-[#8B5CF6] text-white rounded-br-xs shadow-[0_8px_24px_rgba(139,92,246,0.3)]'
                       : 'glass-olive text-white rounded-bl-xs border border-white/10'
                   }`}
                 >
@@ -215,7 +215,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               <div className="flex items-center gap-1.5 mt-1 px-1 text-[10px] text-white/45">
                 <span>{msg.timestamp}</span>
                 {!isUser && msg.source === 'webhook_llm' && (
-                  <span className="text-[#60A5FA] font-medium">
+                  <span className="text-[#A78BFA] font-medium">
                     • via LLM Webhook
                   </span>
                 )}
@@ -224,7 +224,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     • Motor IA
                   </span>
                 )}
-                {isUser && <CheckCheck className="w-3 h-3 text-[#3B82F6]" />}
+                {isUser && <CheckCheck className="w-3 h-3 text-[#8B5CF6]" />}
               </div>
             </motion.div>
           );
@@ -242,11 +242,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               alt={match.profile.name}
               className="w-7 h-7 rounded-full object-cover border border-white/15"
             />
-            <div className="px-4 py-3 rounded-2xl rounded-bl-xs glass-olive border border-[#3B82F6]/30 flex items-center gap-2">
+            <div className="px-4 py-3 rounded-2xl rounded-bl-xs glass-olive border border-[#8B5CF6]/30 flex items-center gap-2">
               <div className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-[#3B82F6] animate-bounce" />
-                <span className="w-2 h-2 rounded-full bg-[#3B82F6] animate-bounce [animation-delay:150ms]" />
-                <span className="w-2 h-2 rounded-full bg-[#3B82F6] animate-bounce [animation-delay:300ms]" />
+                <span className="w-2 h-2 rounded-full bg-[#8B5CF6] animate-bounce" />
+                <span className="w-2 h-2 rounded-full bg-[#8B5CF6] animate-bounce [animation-delay:150ms]" />
+                <span className="w-2 h-2 rounded-full bg-[#8B5CF6] animate-bounce [animation-delay:300ms]" />
               </div>
               <span className="text-xs text-white/75 font-medium">
                 {match.profile.name.split(' ')[0]} está digitando...
@@ -279,7 +279,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 <button
                   type="button"
                   onClick={onOpenCoinsModal}
-                  className="text-[11px] font-bold text-[#60A5FA] hover:underline flex items-center gap-1"
+                  className="text-[11px] font-bold text-[#A78BFA] hover:underline flex items-center gap-1"
                 >
                   <Coins className="w-3 h-3 text-amber-400" />
                   <span>Saldo: {coinsBalance} moedas (+ Recarregar)</span>
@@ -336,7 +336,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               type="button"
               disabled={isTyping}
               onClick={() => handleChipClick(chip)}
-              className="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-[#3B82F6]/20 hover:border-[#3B82F6]/50 border border-white/10 text-white/85 transition-all disabled:opacity-40"
+              className="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-[#8B5CF6]/20 hover:border-[#8B5CF6]/50 border border-white/10 text-white/85 transition-all disabled:opacity-40"
             >
               {chip}
             </button>
@@ -362,7 +362,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           <Gift className="w-5 h-5" />
         </button>
 
-        <div className="flex-1 flex items-center gap-2 rounded-2xl bg-[#131820] border border-white/15 focus-within:border-[#3B82F6] px-3.5 py-1.5 transition-colors">
+        <div className="flex-1 flex items-center gap-2 rounded-2xl bg-[#131820] border border-white/15 focus-within:border-[#8B5CF6] px-3.5 py-1.5 transition-colors">
           <input
             type="text"
             value={inputText}
@@ -374,7 +374,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             type="submit"
             disabled={!inputText.trim()}
             aria-label="Enviar"
-            className="p-2.5 rounded-xl bg-[#3B82F6] hover:bg-[#2563EB] disabled:opacity-35 disabled:hover:bg-[#3B82F6] text-white transition-all shadow-[0_0_16px_rgba(59,130,246,0.45)]"
+            className="p-2.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] disabled:opacity-35 disabled:hover:bg-[#8B5CF6] text-white transition-all shadow-[0_0_16px_rgba(139,92,246,0.45)]"
           >
             <Send className="w-4 h-4" />
           </button>

@@ -41,7 +41,7 @@
   /* Radial light points to highlight the active card on top of the stack */
   .radial-card-spotlight {
     background:
-      radial-gradient(circle at 82% 14%, rgba(59, 130, 246, 0.28) 0%, transparent 45%),
+      radial-gradient(circle at 82% 14%, rgba(139, 92, 246, 0.30) 0%, transparent 45%),
       radial-gradient(circle at 18% 85%, rgba(76, 107, 87, 0.42) 0%, transparent 55%),
       radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.12) 0%, transparent 40%);
   }

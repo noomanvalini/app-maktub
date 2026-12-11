@@ -72,7 +72,7 @@ export const PlansAndWalletModal: React.FC<PlansAndWalletModalProps> = ({
           <div className="p-4 border-b border-white/10 bg-[#0D1117]/75">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#3B82F6]" />
+                <Sparkles className="w-4 h-4 text-[#8B5CF6]" />
                 <h3 className="text-sm font-extrabold text-white">
                   Maktub Store • Planos & Moedas
                 </h3>
@@ -93,7 +93,7 @@ export const PlansAndWalletModal: React.FC<PlansAndWalletModalProps> = ({
                 onClick={() => onSwitchTab('plans')}
                 className={`py-2 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all ${
                   activeModalTab === 'plans'
-                    ? 'bg-[#3B82F6] text-white shadow-[0_0_16px_rgba(59,130,246,0.5)]'
+                    ? 'bg-[#8B5CF6] text-white shadow-[0_0_16px_rgba(139,92,246,0.5)]'
                     : 'text-white/60 hover:text-white'
                 }`}
               >
@@ -106,7 +106,7 @@ export const PlansAndWalletModal: React.FC<PlansAndWalletModalProps> = ({
                 onClick={() => onSwitchTab('coins')}
                 className={`py-2 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all ${
                   activeModalTab === 'coins'
-                    ? 'bg-[#3B82F6] text-white shadow-[0_0_16px_rgba(59,130,246,0.5)]'
+                    ? 'bg-[#8B5CF6] text-white shadow-[0_0_16px_rgba(139,92,246,0.5)]'
                     : 'text-white/60 hover:text-white'
                 }`}
               >
@@ -152,8 +152,8 @@ export const PlansAndWalletModal: React.FC<PlansAndWalletModalProps> = ({
                       },
                     ].map((benefit, i) => (
                       <div key={i} className="flex items-center gap-2.5 text-xs">
-                        <div className="w-6 h-6 rounded-lg bg-[#3B82F6]/20 border border-[#3B82F6]/40 flex items-center justify-center shrink-0">
-                          <benefit.icon className="w-3.5 h-3.5 text-[#60A5FA]" />
+                        <div className="w-6 h-6 rounded-lg bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 flex items-center justify-center shrink-0">
+                          <benefit.icon className="w-3.5 h-3.5 text-[#A78BFA]" />
                         </div>
                         <span className="text-white/90 font-medium">
                           {benefit.text}
@@ -182,7 +182,7 @@ export const PlansAndWalletModal: React.FC<PlansAndWalletModalProps> = ({
                       <button
                         type="button"
                         onClick={onSubscribeVip}
-                        className="px-4 py-2.5 rounded-xl bg-[#3B82F6] hover:bg-[#2563EB] text-white font-extrabold text-xs shadow-[0_0_24px_rgba(59,130,246,0.6)] transition-all"
+                        className="px-4 py-2.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-extrabold text-xs shadow-[0_0_24px_rgba(139,92,246,0.6)] transition-all"
                       >
                         Contratar Plano Agora
                       </button>
@@ -203,7 +203,7 @@ export const PlansAndWalletModal: React.FC<PlansAndWalletModalProps> = ({
                   <button
                     type="button"
                     onClick={() => onSwitchTab('coins')}
-                    className="px-3 py-1.5 rounded-xl bg-[#3B82F6]/20 border border-[#3B82F6]/40 text-xs font-bold text-[#60A5FA]"
+                    className="px-3 py-1.5 rounded-xl bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 text-xs font-bold text-[#A78BFA]"
                   >
                     Abrir Carteira
                   </button>
@@ -212,9 +212,9 @@ export const PlansAndWalletModal: React.FC<PlansAndWalletModalProps> = ({
             ) : (
               <div className="space-y-4">
                 {/* Saldo Atual da Carteira */}
-                <div className="p-4 rounded-2xl bg-gradient-to-r from-[#1A241E] via-[#131820] to-[#0D1117] border border-[#3B82F6]/40 flex items-center justify-between">
+                <div className="p-4 rounded-2xl bg-gradient-to-r from-[#1A241E] via-[#131820] to-[#0D1117] border border-[#8B5CF6]/40 flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#60A5FA]">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#A78BFA]">
                       Seu Saldo Disponível
                     </span>
                     <div className="flex items-baseline gap-2 mt-0.5">
@@ -226,8 +226,8 @@ export const PlansAndWalletModal: React.FC<PlansAndWalletModalProps> = ({
                       </span>
                     </div>
                   </div>
-                  <div className="w-11 h-11 rounded-2xl bg-[#3B82F6]/20 border border-[#3B82F6]/50 flex items-center justify-center">
-                    <Coins className="w-6 h-6 text-[#3B82F6]" />
+                  <div className="w-11 h-11 rounded-2xl bg-[#8B5CF6]/20 border border-[#8B5CF6]/50 flex items-center justify-center">
+                    <Coins className="w-6 h-6 text-[#8B5CF6]" />
                   </div>
                 </div>
 
@@ -257,12 +257,12 @@ export const PlansAndWalletModal: React.FC<PlansAndWalletModalProps> = ({
                         onClick={() => handleBuyPackage(pkg.coins)}
                         className={`p-3 rounded-2xl border text-left transition-all relative overflow-hidden group ${
                           pkg.popular
-                            ? 'glass-olive border-[#3B82F6] shadow-[0_0_20px_rgba(59,130,246,0.25)]'
-                            : 'bg-[#131820] border-white/10 hover:border-[#3B82F6]/50'
+                            ? 'glass-olive border-[#8B5CF6] shadow-[0_0_20px_rgba(139,92,246,0.25)]'
+                            : 'bg-[#131820] border-white/10 hover:border-[#8B5CF6]/50'
                         }`}
                       >
                         {pkg.popular && (
-                          <span className="inline-block px-2 py-0.5 rounded bg-[#3B82F6] text-[9px] font-extrabold text-white uppercase mb-1">
+                          <span className="inline-block px-2 py-0.5 rounded bg-[#8B5CF6] text-[9px] font-extrabold text-white uppercase mb-1">
                             {pkg.label}
                           </span>
                         )}
@@ -272,7 +272,7 @@ export const PlansAndWalletModal: React.FC<PlansAndWalletModalProps> = ({
                             +{pkg.coins} Moedas
                           </span>
                         </div>
-                        <p className="text-xs font-bold text-[#60A5FA] mt-1">
+                        <p className="text-xs font-bold text-[#A78BFA] mt-1">
                           Depositar R$ {pkg.amountBrl.toFixed(2)}
                         </p>
                       </button>
@@ -301,13 +301,13 @@ export const PlansAndWalletModal: React.FC<PlansAndWalletModalProps> = ({
                           Math.max(1, Number(e.target.value) || 1)
                         )
                       }
-                      className="w-24 px-3 py-2 rounded-xl bg-[#0D1117] border border-white/15 text-sm font-bold text-white focus:border-[#3B82F6] focus:outline-none"
+                      className="w-24 px-3 py-2 rounded-xl bg-[#0D1117] border border-white/15 text-sm font-bold text-white focus:border-[#8B5CF6] focus:outline-none"
                     />
                     <span className="text-xs text-white/60">moedas</span>
                     <button
                       type="button"
                       onClick={() => handleBuyPackage(customCoinsInput)}
-                      className="ml-auto px-3.5 py-2 rounded-xl bg-[#3B82F6] hover:bg-[#2563EB] text-xs font-extrabold text-white flex items-center gap-1.5 shadow-[0_0_15px_rgba(59,130,246,0.4)]"
+                      className="ml-auto px-3.5 py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-xs font-extrabold text-white flex items-center gap-1.5 shadow-[0_0_15px_rgba(139,92,246,0.4)]"
                     >
                       <PlusCircle className="w-3.5 h-3.5" />
                       <span>Depositar</span>

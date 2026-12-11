@@ -244,27 +244,27 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
     return (
       <div className="flex flex-col justify-between h-full w-full bg-[#0D1117] text-white p-6 relative overflow-hidden">
         {/* Pontos de Luz Radiais de Destaque */}
-        <div className="absolute -top-20 -right-16 w-80 h-80 rounded-full bg-[#3B82F6]/25 blur-3xl pointer-events-none" />
+        <div className="absolute -top-20 -right-16 w-80 h-80 rounded-full bg-[#8B5CF6]/25 blur-3xl pointer-events-none" />
         <div className="absolute bottom-10 -left-20 w-80 h-80 rounded-full bg-[#2F4536]/55 blur-3xl pointer-events-none" />
 
         {/* Topo */}
         <div className="relative z-10 flex items-center justify-between pt-2">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#3B82F6] to-[#1D4ED8] flex items-center justify-center shadow-[0_0_24px_rgba(59,130,246,0.6)]">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9] flex items-center justify-center shadow-[0_0_24px_rgba(139,92,246,0.6)]">
               <Flame className="w-5 h-5 text-white fill-white" />
             </div>
             <div>
               <span className="text-lg font-extrabold tracking-tight text-white block leading-none">
                 MAKTUB
               </span>
-              <span className="text-[10px] text-[#60A5FA] font-semibold">
+              <span className="text-[10px] text-[#A78BFA] font-semibold">
                 AI-Powered Dating MVP
               </span>
             </div>
           </div>
 
           <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full glass-olive text-[11px] font-semibold text-white/90 border border-white/10">
-            <Sparkles className="w-3 h-3 text-[#3B82F6]" />
+            <Sparkles className="w-3 h-3 text-[#8B5CF6]" />
             Cold-Start Engine
           </span>
         </div>
@@ -295,7 +295,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               initial={{ y: 12, scale: 0.9, opacity: 0 }}
               animate={{ y: -6, scale: 1.06, opacity: 1 }}
               transition={{ delay: 0.18 }}
-              className="z-20 w-32 h-40 rounded-2xl overflow-hidden border-2 border-[#3B82F6] shadow-[0_15px_40px_rgba(59,130,246,0.45)] relative"
+              className="z-20 w-32 h-40 rounded-2xl overflow-hidden border-2 border-[#8B5CF6] shadow-[0_15px_40px_rgba(139,92,246,0.45)] relative"
             >
               <img
                 src={AI_PROFILES_SEED[0].photos[0]}
@@ -306,7 +306,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                 <p className="text-xs font-bold text-white truncate">
                   {AI_PROFILES_SEED[0].name.split(' ')[0]}, {AI_PROFILES_SEED[0].age}
                 </p>
-                <span className="text-[9px] text-[#60A5FA] font-semibold flex items-center gap-0.5">
+                <span className="text-[9px] text-[#A78BFA] font-semibold flex items-center gap-0.5">
                   <Sparkles className="w-2.5 h-2.5" /> IA Online
                 </span>
               </div>
@@ -340,7 +340,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
           <button
             type="button"
             onClick={() => setStep(1)}
-            className="w-full py-4 px-5 rounded-2xl bg-[#3B82F6] hover:bg-[#2563EB] active:scale-[0.99] text-white font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-[0_10px_32px_rgba(59,130,246,0.5)] transition-all"
+            className="w-full py-4 px-5 rounded-2xl bg-[#8B5CF6] hover:bg-[#7C3AED] active:scale-[0.99] text-white font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-[0_10px_32px_rgba(139,92,246,0.5)] transition-all"
           >
             <UserPlus className="w-4 h-4" />
             <span>Realizar Cadastro</span>
@@ -350,9 +350,9 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
           <button
             type="button"
             onClick={onSkipRegistration}
-            className="w-full py-3.5 px-5 rounded-2xl glass-olive hover:border-[#3B82F6]/50 active:scale-[0.99] text-white/90 hover:text-white font-bold text-xs flex items-center justify-center gap-2 transition-all"
+            className="w-full py-3.5 px-5 rounded-2xl glass-olive hover:border-[#8B5CF6]/50 active:scale-[0.99] text-white/90 hover:text-white font-bold text-xs flex items-center justify-center gap-2 transition-all"
           >
-            <Compass className="w-4 h-4 text-[#3B82F6]" />
+            <Compass className="w-4 h-4 text-[#8B5CF6]" />
             <span>Entrar sem Cadastro (Acesso Rápido)</span>
           </button>
         </div>
@@ -363,7 +363,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
   return (
     <div className="flex flex-col h-full w-full bg-[#0D1117] text-white relative overflow-hidden">
       {/* Pontos de Luz Radiais (Radial Light Points) */}
-      <div className="absolute -top-20 -right-16 w-72 h-72 rounded-full bg-[#3B82F6]/20 blur-3xl pointer-events-none" />
+      <div className="absolute -top-20 -right-16 w-72 h-72 rounded-full bg-[#8B5CF6]/20 blur-3xl pointer-events-none" />
       <div className="absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-[#2F4536]/45 blur-3xl pointer-events-none" />
 
       {/* Header com Barra de Progresso Estilo Tinder */}
@@ -383,7 +383,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
             </span>
           </div>
 
-          <span className="text-xs font-bold text-[#60A5FA] bg-[#3B82F6]/15 border border-[#3B82F6]/30 px-2.5 py-1 rounded-full">
+          <span className="text-xs font-bold text-[#A78BFA] bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 px-2.5 py-1 rounded-full">
             Passo {step} de 4
           </span>
         </div>
@@ -401,7 +401,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                   width: idx <= step ? '100%' : '0%',
                 }}
                 transition={{ duration: 0.3 }}
-                className="h-full bg-[#3B82F6] shadow-[0_0_10px_#3B82F6]"
+                className="h-full bg-[#8B5CF6] shadow-[0_0_10px_#8B5CF6]"
               />
             </div>
           ))}
@@ -422,8 +422,8 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               className="space-y-6 my-auto py-2"
             >
               <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-[#60A5FA] mb-3">
-                  <User className="w-3.5 h-3.5 text-[#3B82F6]" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-[#A78BFA] mb-3">
+                  <User className="w-3.5 h-3.5 text-[#8B5CF6]" />
                   <span>Vamos criar seu perfil</span>
                 </div>
                 <h1 className="text-3xl font-extrabold tracking-tight text-white">
@@ -435,7 +435,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               </div>
 
               <div className="space-y-4">
-                <div className="p-4 rounded-2xl glass-olive border border-white/15 focus-within:border-[#3B82F6] transition-colors">
+                <div className="p-4 rounded-2xl glass-olive border border-white/15 focus-within:border-[#8B5CF6] transition-colors">
                   <label className="block text-[11px] font-bold uppercase tracking-wider text-white/60 mb-1.5">
                     Seu Primeiro Nome
                   </label>
@@ -454,7 +454,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                     <label className="text-[11px] font-bold uppercase tracking-wider text-white/60">
                       Sua Idade
                     </label>
-                    <span className="text-lg font-extrabold text-[#3B82F6]">
+                    <span className="text-lg font-extrabold text-[#8B5CF6]">
                       {age} anos
                     </span>
                   </div>
@@ -464,7 +464,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                     max={65}
                     value={age}
                     onChange={(e) => setAge(Number(e.target.value))}
-                    className="w-full accent-[#3B82F6] cursor-pointer"
+                    className="w-full accent-[#8B5CF6] cursor-pointer"
                   />
                   <div className="flex justify-between text-[10px] text-white/40 mt-1">
                     <span>18 anos</span>
@@ -486,8 +486,8 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               className="space-y-5 my-auto py-2"
             >
               <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-[#60A5FA] mb-3">
-                  <Heart className="w-3.5 h-3.5 text-[#3B82F6]" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-[#A78BFA] mb-3">
+                  <Heart className="w-3.5 h-3.5 text-[#8B5CF6]" />
                   <span>Preferência de Descoberta</span>
                 </div>
                 <h1 className="text-3xl font-extrabold tracking-tight text-white">
@@ -524,7 +524,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                       onClick={() => setInterestedIn(option.value)}
                       className={`w-full p-4 rounded-2xl text-left transition-all flex items-center justify-between border ${
                         isSelected
-                          ? 'glass-olive border-[#3B82F6] shadow-[0_0_25px_rgba(59,130,246,0.3)]'
+                          ? 'glass-olive border-[#8B5CF6] shadow-[0_0_25px_rgba(139,92,246,0.3)]'
                           : 'bg-[#131820]/80 border-white/10 hover:border-white/25'
                       }`}
                     >
@@ -540,7 +540,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                       <div
                         className={`w-6 h-6 rounded-full flex items-center justify-center border ${
                           isSelected
-                            ? 'bg-[#3B82F6] border-[#3B82F6] text-white'
+                            ? 'bg-[#8B5CF6] border-[#8B5CF6] text-white'
                             : 'border-white/25'
                         }`}
                       >
@@ -564,8 +564,8 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               className="space-y-4 my-auto py-1"
             >
               <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-[#60A5FA] mb-2">
-                  <MapPin className="w-3.5 h-3.5 text-[#3B82F6]" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-[#A78BFA] mb-2">
+                  <MapPin className="w-3.5 h-3.5 text-[#8B5CF6]" />
                   <span>Onde você está?</span>
                 </div>
                 <h1 className="text-2xl font-extrabold tracking-tight text-white">
@@ -581,10 +581,10 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                 type="button"
                 onClick={handleDetectCurrentLocation}
                 disabled={isLocating}
-                className="w-full p-3.5 rounded-2xl bg-[#3B82F6]/15 hover:bg-[#3B82F6]/25 border border-[#3B82F6]/50 flex items-center justify-between transition-all shadow-[0_0_24px_rgba(59,130,246,0.2)] group"
+                className="w-full p-3.5 rounded-2xl bg-[#8B5CF6]/15 hover:bg-[#8B5CF6]/25 border border-[#8B5CF6]/50 flex items-center justify-between transition-all shadow-[0_0_24px_rgba(139,92,246,0.2)] group"
               >
                 <div className="flex items-center gap-3 text-left">
-                  <div className="w-10 h-10 rounded-xl bg-[#3B82F6] flex items-center justify-center text-white shrink-0 shadow-[0_0_15px_#3B82F6]">
+                  <div className="w-10 h-10 rounded-xl bg-[#8B5CF6] flex items-center justify-center text-white shrink-0 shadow-[0_0_15px_#8B5CF6]">
                     {isLocating ? (
                       <Loader2 className="w-5 h-5 animate-spin" />
                     ) : (
@@ -597,14 +597,14 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                         ? 'Detectando localização...'
                         : 'Usar minha localização atual'}
                     </span>
-                    <span className="block text-[11px] text-[#60A5FA]">
+                    <span className="block text-[11px] text-[#A78BFA]">
                       {coordinates
                         ? `GPS Ativo (${coordinates.lat.toFixed(3)}, ${coordinates.lng.toFixed(3)})`
                         : 'Preencher cidade automaticamente via GPS'}
                     </span>
                   </div>
                 </div>
-                <Sparkles className="w-4 h-4 text-[#3B82F6] shrink-0" />
+                <Sparkles className="w-4 h-4 text-[#8B5CF6] shrink-0" />
               </button>
 
               {geoStatusMessage && (
@@ -614,7 +614,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               )}
 
               {/* Input Manual de Cidade */}
-              <div className="p-3.5 rounded-2xl glass-olive border border-white/15 focus-within:border-[#3B82F6] transition-colors">
+              <div className="p-3.5 rounded-2xl glass-olive border border-white/15 focus-within:border-[#8B5CF6] transition-colors">
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-white/60 mb-1">
                   Cidade onde mora
                 </label>
@@ -635,7 +635,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                       onClick={() => setCity(suggestedCity)}
                       className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition-all ${
                         city === suggestedCity
-                          ? 'bg-[#3B82F6] border-[#3B82F6] text-white'
+                          ? 'bg-[#8B5CF6] border-[#8B5CF6] text-white'
                           : 'bg-white/5 border-white/10 text-white/70 hover:text-white'
                       }`}
                     >
@@ -649,12 +649,12 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               <div className="p-4 rounded-2xl glass-olive border border-white/15 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <Radar className="w-4 h-4 text-[#3B82F6]" />
+                    <Radar className="w-4 h-4 text-[#8B5CF6]" />
                     <span className="text-xs font-bold uppercase tracking-wider text-white/80">
                       Raio de Pesquisa de Perfil
                     </span>
                   </div>
-                  <span className="text-base font-extrabold text-[#3B82F6]">
+                  <span className="text-base font-extrabold text-[#8B5CF6]">
                     Até {searchRadiusKm} km
                   </span>
                 </div>
@@ -666,7 +666,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                   step={1}
                   value={searchRadiusKm}
                   onChange={(e) => setSearchRadiusKm(Number(e.target.value))}
-                  className="w-full accent-[#3B82F6] cursor-pointer"
+                  className="w-full accent-[#8B5CF6] cursor-pointer"
                 />
 
                 <div className="flex items-center justify-between text-[11px] text-white/50">
@@ -692,8 +692,8 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-[#60A5FA] mb-2">
-                    <Camera className="w-3.5 h-3.5 text-[#3B82F6]" />
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-[#A78BFA] mb-2">
+                    <Camera className="w-3.5 h-3.5 text-[#8B5CF6]" />
                     <span>Suas Melhores Fotos</span>
                   </div>
                   <h1 className="text-2xl font-extrabold tracking-tight text-white">
@@ -707,7 +707,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                 <button
                   type="button"
                   onClick={handleAddDemoPhotos}
-                  className="shrink-0 px-3 py-1.5 rounded-xl bg-[#3B82F6]/15 hover:bg-[#3B82F6]/25 border border-[#3B82F6]/40 text-[11px] font-bold text-[#60A5FA] transition-all"
+                  className="shrink-0 px-3 py-1.5 rounded-xl bg-[#8B5CF6]/15 hover:bg-[#8B5CF6]/25 border border-[#8B5CF6]/40 text-[11px] font-bold text-[#A78BFA] transition-all"
                 >
                   + Fotos Demo
                 </button>
@@ -732,8 +732,8 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                       key={slotIdx}
                       className={`relative aspect-[3/4] rounded-2xl overflow-hidden transition-all ${
                         photoUrl
-                          ? 'border-2 border-[#3B82F6]/60 shadow-lg'
-                          : 'border-2 border-dashed border-white/20 hover:border-[#3B82F6] glass-olive'
+                          ? 'border-2 border-[#8B5CF6]/60 shadow-lg'
+                          : 'border-2 border-dashed border-white/20 hover:border-[#8B5CF6] glass-olive'
                       }`}
                     >
                       {photoUrl ? (
@@ -744,7 +744,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                             className="w-full h-full object-cover"
                           />
                           {slotIdx === 0 && (
-                            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-[#0D1117]/80 backdrop-blur-md text-[9px] font-bold uppercase text-[#60A5FA] border border-[#3B82F6]/40">
+                            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-[#0D1117]/80 backdrop-blur-md text-[9px] font-bold uppercase text-[#A78BFA] border border-[#8B5CF6]/40">
                               Principal
                             </span>
                           )}
@@ -763,7 +763,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                           onClick={() => fileInputRef.current?.click()}
                           className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-white/50 hover:text-white transition-colors"
                         >
-                          <div className="w-8 h-8 rounded-full bg-[#3B82F6] text-white flex items-center justify-center shadow-[0_0_12px_#3B82F6]">
+                          <div className="w-8 h-8 rounded-full bg-[#8B5CF6] text-white flex items-center justify-center shadow-[0_0_12px_#8B5CF6]">
                             <Plus className="w-4 h-4 stroke-[2.5]" />
                           </div>
                           <span className="text-[10px] font-semibold">
@@ -787,7 +787,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                     • {city || 'Sua Cidade'} (Raio {searchRadiusKm} km)
                   </span>
                 </div>
-                <span className="text-[#60A5FA] font-bold shrink-0 ml-2">
+                <span className="text-[#A78BFA] font-bold shrink-0 ml-2">
                   Interesse: {interestedIn}
                 </span>
               </div>
@@ -806,7 +806,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               (step === 3 && !canAdvanceStep3) ||
               (step === 4 && !canFinishStep4)
             }
-            className="w-full py-3.5 px-6 rounded-2xl bg-[#3B82F6] hover:bg-[#2563EB] disabled:opacity-35 disabled:pointer-events-none text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-[0_10px_30px_rgba(59,130,246,0.45)] transition-all active:scale-[0.99]"
+            className="w-full py-3.5 px-6 rounded-2xl bg-[#8B5CF6] hover:bg-[#7C3AED] disabled:opacity-35 disabled:pointer-events-none text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-[0_10px_30px_rgba(139,92,246,0.45)] transition-all active:scale-[0.99]"
           >
             <span>
               {step < 4 ? 'Continuar' : 'Concluir Cadastro e Explorar'}

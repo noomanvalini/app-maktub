@@ -19,9 +19,9 @@ export default {
           accent: '#4C6B57',
         },
         electric: {
-          DEFAULT: '#3B82F6',
-          glow: '#60A5FA',
-          deep: '#1D4ED8',
+          DEFAULT: '#8B5CF6',
+          glow: '#A78BFA',
+          deep: '#6D28D9',
         }
       },
       fontFamily: {
@@ -29,7 +29,7 @@ export default {
       },
       backgroundImage: {
         'radial-olive': 'radial-gradient(circle at 50% 0%, rgba(76, 107, 87, 0.32) 0%, rgba(26, 36, 30, 0.12) 45%, rgba(13, 17, 23, 0) 75%)',
-        'radial-electric': 'radial-gradient(circle at 80% 15%, rgba(59, 130, 246, 0.28) 0%, rgba(13, 17, 23, 0) 60%)',
+        'radial-electric': 'radial-gradient(circle at 80% 15%, rgba(139, 92, 246, 0.28) 0%, rgba(13, 17, 23, 0) 60%)',
       }
     },
   },

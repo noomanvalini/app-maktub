@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
 import { motion, PanInfo, useMotionValue, useTransform } from 'framer-motion';
-import { MapPin, Sparkles, Briefcase, ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  MapPin,
+  Sparkles,
+  Briefcase,
+  ChevronLeft,
+  ChevronRight,
+  Info,
+} from 'lucide-react';
 import { Profile } from '../types/dating';
 
 interface SwipeCardProps {
@@ -8,6 +15,7 @@ interface SwipeCardProps {
   isTopCard: boolean;
   stackIndex: number;
   onSwipe: (profileId: string, direction: 'left' | 'right') => void;
+  onOpenProfile?: (profile: Profile) => void;
 }
 
 export const SwipeCard: React.FC<SwipeCardProps> = ({
@@ -15,6 +23,7 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
   isTopCard,
   stackIndex,
   onSwipe,
+  onOpenProfile,
 }) => {
   const [photoIndex, setPhotoIndex] = useState(0);
   const [exitX, setExitX] = useState<number | null>(null);
@@ -62,7 +71,6 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
     }
   };
 
-  // Escala e deslocamento da pilha para os cards de trás
   const scale = isTopCard ? 1 : Math.max(0.92, 1 - stackIndex * 0.045);
   const translateY = isTopCard ? 0 : stackIndex * 12;
 
@@ -90,9 +98,14 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
       dragConstraints={{ left: 0, right: 0 }}
       dragElastic={0.85}
       onDragEnd={isTopCard ? handleDragEnd : undefined}
+      onTap={() => {
+        if (isTopCard && onOpenProfile) {
+          onOpenProfile(profile);
+        }
+      }}
       className={`absolute inset-0 rounded-[28px] overflow-hidden select-none ${
         isTopCard
-          ? 'cursor-grab active:cursor-grabbing shadow-[0_22px_60px_-12px_rgba(0,0,0,0.92)] border border-white/15'
+          ? 'cursor-pointer active:cursor-grabbing shadow-[0_22px_60px_-12px_rgba(0,0,0,0.92)] border border-white/15'
           : 'pointer-events-none border border-white/5'
       }`}
     >
@@ -104,10 +117,10 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
         />
       )}
 
-      {/* Ponto de luz radial superior direito (Electric Blue + Dark Olive) */}
+      {/* Ponto de luz radial superior direito (Roxo + Dark Olive) */}
       {isTopCard && (
         <>
-          <div className="absolute -top-16 -right-16 w-52 h-52 rounded-full bg-[#3B82F6]/25 blur-3xl pointer-events-none z-10" />
+          <div className="absolute -top-16 -right-16 w-52 h-52 rounded-full bg-[#8B5CF6]/25 blur-3xl pointer-events-none z-10" />
           <div className="absolute -bottom-16 -left-12 w-60 h-60 rounded-full bg-[#2F4536]/55 blur-3xl pointer-events-none z-10" />
         </>
       )}
@@ -125,7 +138,7 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'linear-gradient(180deg, rgba(13,17,23,0.45) 0%, rgba(26,36,30,0.12) 38%, rgba(26,36,30,0.78) 72%, rgba(13,17,23,0.97) 100%)',
+            'linear-gradient(180deg, rgba(13,17,23,0.45) 0%, rgba(26,36,30,0.08) 45%, rgba(26,36,30,0.68) 78%, rgba(13,17,23,0.96) 100%)',
         }}
       />
 
@@ -152,42 +165,44 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
       {/* Cabeçalho do Card: Distância & Status IA */}
       <div className="absolute top-7 left-4 right-4 z-20 flex items-center justify-between">
         <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D1117]/65 backdrop-blur-md border border-white/10 text-xs font-medium text-white/90">
-          <MapPin className="w-3.5 h-3.5 text-[#3B82F6]" />
+          <MapPin className="w-3.5 h-3.5 text-[#A78BFA]" />
           <span>a {profile.distance} km de você</span>
         </div>
 
         {profile.is_ai && (
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1A241E]/85 backdrop-blur-md border border-[#3B82F6]/40 text-[11px] font-semibold text-white shadow-[0_0_15px_rgba(59,130,246,0.28)]">
-            <Sparkles className="w-3 h-3 text-[#3B82F6]" />
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1A241E]/85 backdrop-blur-md border border-[#8B5CF6]/45 text-[11px] font-semibold text-white shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+            <Sparkles className="w-3 h-3 text-[#A78BFA]" />
             <span>IA Ativa</span>
           </div>
         )}
       </div>
 
-      {/* Zonas de Toque para Trocar de Foto */}
+      {/* Zonas Laterais de Toque para Trocar de Foto (centro livre para abrir o perfil) */}
       {isTopCard && profile.photos.length > 1 && (
-        <div className="absolute inset-x-0 top-14 bottom-60 z-20 flex justify-between">
+        <>
           <button
             type="button"
             aria-label="Foto anterior"
+            onPointerDown={(e) => e.stopPropagation()}
             onClick={handlePrevPhoto}
-            className="w-1/3 h-full flex items-center justify-start pl-2 opacity-0 hover:opacity-100 transition-opacity focus:outline-none"
+            className="absolute left-0 top-14 bottom-32 w-1/4 z-20 flex items-center justify-start pl-2 opacity-0 hover:opacity-100 transition-opacity focus:outline-none"
           >
-            <span className="p-1.5 rounded-full bg-[#0D1117]/50 backdrop-blur-md border border-white/10 text-white/80">
+            <span className="p-1.5 rounded-full bg-[#0D1117]/55 backdrop-blur-md border border-white/10 text-white/85">
               <ChevronLeft className="w-4 h-4" />
             </span>
           </button>
           <button
             type="button"
             aria-label="Próxima foto"
+            onPointerDown={(e) => e.stopPropagation()}
             onClick={handleNextPhoto}
-            className="w-1/3 h-full flex items-center justify-end pr-2 opacity-0 hover:opacity-100 transition-opacity focus:outline-none"
+            className="absolute right-0 top-14 bottom-32 w-1/4 z-20 flex items-center justify-end pr-2 opacity-0 hover:opacity-100 transition-opacity focus:outline-none"
           >
-            <span className="p-1.5 rounded-full bg-[#0D1117]/50 backdrop-blur-md border border-white/10 text-white/80">
+            <span className="p-1.5 rounded-full bg-[#0D1117]/55 backdrop-blur-md border border-white/10 text-white/85">
               <ChevronRight className="w-4 h-4" />
             </span>
           </button>
-        </div>
+        </>
       )}
 
       {/* Selos Dinâmicos de Swipe: LIKE (Direita) e NOPE (Esquerda) */}
@@ -195,7 +210,7 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
         <>
           <motion.div
             style={{ opacity: likeOpacity }}
-            className="absolute top-16 left-5 z-30 pointer-events-none -rotate-12 border-2 border-[#3B82F6] bg-[#3B82F6]/20 backdrop-blur-md px-4 py-1.5 rounded-xl shadow-[0_0_25px_rgba(59,130,246,0.5)]"
+            className="absolute top-16 left-5 z-30 pointer-events-none -rotate-12 border-2 border-[#8B5CF6] bg-[#8B5CF6]/25 backdrop-blur-md px-4 py-1.5 rounded-xl shadow-[0_0_25px_rgba(139,92,246,0.55)]"
           >
             <span className="text-xl font-extrabold tracking-widest text-white uppercase">
               LIKE
@@ -213,51 +228,45 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
         </>
       )}
 
-      {/* Painel Inferior com Efeito Glassmorphism + Gradiente Dark Olive */}
+      {/* Painel Inferior Limpo: Apenas Nome, Cargo e Status Online */}
       <div className="absolute bottom-3 left-3 right-3 z-20 rounded-2xl p-4 glass-olive shadow-[0_12px_32px_rgba(0,0,0,0.65)]">
         {/* Ponto de luz radial interno no painel glassmorphism */}
-        <div className="absolute -top-8 right-6 w-28 h-28 rounded-full bg-[#3B82F6]/20 blur-2xl pointer-events-none" />
+        <div className="absolute -top-8 right-6 w-28 h-28 rounded-full bg-[#8B5CF6]/25 blur-2xl pointer-events-none" />
 
-        <div className="relative z-10">
-          {/* Nome + Idade */}
-          <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-2xl font-extrabold tracking-tight text-white flex items-baseline gap-2">
-              <span>{profile.name}</span>
-              <span className="text-xl font-semibold text-white/80">
-                {profile.age}
+        <div className="relative z-10 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2.5">
+              <h2 className="text-2xl font-extrabold tracking-tight text-white truncate">
+                {profile.name}
+              </h2>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400 shrink-0">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                Online agora
               </span>
-            </h2>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Online agora
-            </span>
+            </div>
+
+            {profile.occupation && (
+              <div className="flex items-center gap-1.5 mt-1 text-xs font-medium text-white/80 truncate">
+                <Briefcase className="w-3.5 h-3.5 text-[#A78BFA] shrink-0" />
+                <span className="truncate">{profile.occupation}</span>
+              </div>
+            )}
           </div>
 
-          {/* Ocupação */}
-          {profile.occupation && (
-            <div className="flex items-center gap-1.5 mt-1 text-xs font-medium text-white/75">
-              <Briefcase className="w-3.5 h-3.5 text-[#3B82F6]" />
-              <span>{profile.occupation}</span>
-            </div>
-          )}
-
-          {/* Bio */}
-          <p className="mt-2.5 text-sm leading-relaxed text-white/90 line-clamp-3">
-            {profile.bio}
-          </p>
-
-          {/* Tags de Interesse */}
-          {profile.interests && profile.interests.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 mt-3">
-              {profile.interests.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/10 text-white/90 border border-white/10"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
+          {isTopCard && (
+            <button
+              type="button"
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenProfile?.(profile);
+              }}
+              aria-label="Ver perfil completo"
+              className="shrink-0 w-9 h-9 rounded-full bg-white/10 hover:bg-[#8B5CF6] border border-white/15 flex items-center justify-center text-white transition-all"
+              title="Toque na foto para ver bio e gostos"
+            >
+              <Info className="w-4 h-4" />
+            </button>
           )}
         </div>
       </div>
