@@ -48,6 +48,7 @@ export const App: React.FC = () => {
     sheetSyncMessage,
     setSheetUrl,
     syncProfilesFromSheet,
+    markProfileViewed,
     completeRegistration,
     enterWithoutRegistration,
     reopenRegistration,
@@ -205,7 +206,10 @@ export const App: React.FC = () => {
                               isTopCard={index === 0}
                               stackIndex={index}
                               onSwipe={swipeProfile}
-                              onOpenProfile={(p) => setSelectedProfileDetail(p)}
+                              onOpenProfile={(p) => {
+                                markProfileViewed(p.id);
+                                setSelectedProfileDetail(p);
+                              }}
                             />
                           ))
                       ) : (

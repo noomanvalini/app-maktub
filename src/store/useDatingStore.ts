@@ -39,6 +39,12 @@ interface DatingState {
   latestMatchedProfile: Profile | null;
   aiMatchProbability: number;
 
+  // Algoritmo natural de Match & Score comportamental
+  firstInstantMatchTarget: number; // Sorteado entre 3 e 7 likes
+  viewedProfileIds: string[];
+  consecutiveRightSwipes: number;
+  lastSwipeAt: number;
+
   // Mensagens e status de digitação (2-3s delay)
   messagesByMatchId: Record<string, Message[]>;
   typingByMatchId: Record<string, boolean>;
@@ -55,6 +61,7 @@ interface DatingState {
   sheetLastSyncedCount: number;
 
   // Actions
+  markProfileViewed: (profileId: string) => void;
   syncProfilesFromSheet: (url?: string) => Promise<void>;
   setSheetUrl: (url: string) => void;
   completeRegistration: (data: Omit<UserRegistrationProfile, 'isRegistered'>) => void;
@@ -81,6 +88,8 @@ interface DatingState {
 const formatTimeNow = () =>
   new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
+const pickInstantMatchTarget = () => 3 + Math.floor(Math.random() * 5); // entre 3 e 7 likes
+
 function filterProfilesByPreferences(
   catalog: Profile[],
   interestedIn: InterestFilter,
@@ -105,6 +114,90 @@ const getInitialSheetUrl = (): string => {
 
 const initialSeedMatchProfile = AI_PROFILES_SEED[6]; // Valentina Ríos (1.2km)
 const initialMatchId = `match-${initialSeedMatchProfile.id}`;
+
+/**
+ * Agenda a primeira mensagem do perfil com ritmo natural:
+ * - Match Instantâneo: ~70% de chance de mandar mensagem rápida (4 a 9 segundos)
+ * - Match Tardio / Desbloqueado VIP: ~60% de chance de mandar mensagem após 1 a 2 minutos
+ *   (os demais esperam o usuário tomar a iniciativa)
+ */
+function scheduleFirstAiMessage(
+  matchId: string,
+  profile: Profile,
+  isInstantMatch: boolean,
+  get: () => DatingState,
+  set: (
+    partial:
+      | DatingState
+      | Partial<DatingState>
+      | ((state: DatingState) => DatingState | Partial<DatingState>)
+  ) => void
+) {
+  const initiativeChance = isInstantMatch ? 0.7 : 0.6;
+  if (Math.random() > initiativeChance) {
+    return;
+  }
+
+  const waitBeforeTypingMs = isInstantMatch
+    ? Math.floor(4000 + Math.random() * 5000) // 4s a 9s
+    : Math.floor(60000 + Math.random() * 60000); // 1 min a 2 min
+
+  setTimeout(() => {
+    const currentMessages = get().messagesByMatchId[matchId] || [];
+    const stillMatched = get().matches.some((m) => m.id === matchId);
+    if (!stillMatched || currentMessages.length > 0) return;
+
+    // Mostra "digitando..." por 2.5s antes de enviar
+    set((s) => ({
+      typingByMatchId: { ...s.typingByMatchId, [matchId]: true },
+    }));
+
+    setTimeout(() => {
+      const latestMessages = get().messagesByMatchId[matchId] || [];
+      if (latestMessages.length > 0) {
+        set((s) => ({
+          typingByMatchId: { ...s.typingByMatchId, [matchId]: false },
+        }));
+        return;
+      }
+
+      const openingPool = profile.ai_persona?.openingMessages || [
+        `Oi! Que bom que demos match ✨`,
+      ];
+      const openingText =
+        openingPool[Math.floor(Math.random() * openingPool.length)];
+
+      const openingMsg: Message = {
+        id: `msg-ai-open-${Date.now()}`,
+        matchId,
+        senderId: profile.id,
+        text: openingText,
+        timestamp: formatTimeNow(),
+        status: 'delivered',
+        source: 'mock_ai',
+      };
+
+      const isViewingThisChat =
+        get().activeTab === 'chat' && get().selectedMatchId === matchId;
+
+      set((s) => ({
+        typingByMatchId: { ...s.typingByMatchId, [matchId]: false },
+        messagesByMatchId: {
+          ...s.messagesByMatchId,
+          [matchId]: [openingMsg],
+        },
+        matches: s.matches.map((m) =>
+          m.id === matchId
+            ? {
+                ...m,
+                unreadCount: isViewingThisChat ? 0 : m.unreadCount + 1,
+              }
+            : m
+        ),
+      }));
+    }, 2500);
+  }, waitBeforeTypingMs);
+}
 
 export const useDatingStore = create<DatingState>((set, get) => ({
   userProfile: {
@@ -142,7 +235,12 @@ export const useDatingStore = create<DatingState>((set, get) => ({
     },
   ],
   latestMatchedProfile: null,
-  aiMatchProbability: 0.65, // 65% geram Match Instantâneo na tela; os outros 35% vão para a lista bloqueada do Plano!
+  aiMatchProbability: 0.22,
+
+  firstInstantMatchTarget: pickInstantMatchTarget(),
+  viewedProfileIds: [],
+  consecutiveRightSwipes: 0,
+  lastSwipeAt: 0,
 
   messagesByMatchId: {
     [initialMatchId]: [
@@ -174,6 +272,13 @@ export const useDatingStore = create<DatingState>((set, get) => ({
   sheetSyncStatus: 'idle',
   sheetSyncMessage: null,
   sheetLastSyncedCount: 0,
+
+  markProfileViewed: (profileId) =>
+    set((state) => ({
+      viewedProfileIds: state.viewedProfileIds.includes(profileId)
+        ? state.viewedProfileIds
+        : [...state.viewedProfileIds, profileId],
+    })),
 
   setSheetUrl: (url) => {
     if (typeof window !== 'undefined') {
@@ -398,22 +503,8 @@ export const useDatingStore = create<DatingState>((set, get) => ({
       id: matchId,
       profile: targetProfile,
       matchedAt: 'Desbloqueado VIP',
-      unreadCount: 1,
+      unreadCount: 0,
       hasInteracted: false,
-    };
-
-    const openingText =
-      targetProfile.ai_persona?.openingMessages?.[0] ||
-      `Oi! Que incrível que você me desbloqueou no Maktub Gold ✨`;
-
-    const openingMsg: Message = {
-      id: `msg-vip-open-${Date.now()}`,
-      matchId,
-      senderId: targetProfile.id,
-      text: openingText,
-      timestamp: formatTimeNow(),
-      status: 'delivered',
-      source: 'mock_ai',
     };
 
     set({
@@ -422,9 +513,13 @@ export const useDatingStore = create<DatingState>((set, get) => ({
       latestMatchedProfile: targetProfile,
       messagesByMatchId: {
         ...state.messagesByMatchId,
-        [matchId]: state.messagesByMatchId[matchId] || [openingMsg],
+        [matchId]: state.messagesByMatchId[matchId] || [],
       },
     });
+
+    if (targetProfile.is_ai && !alreadyMatched) {
+      scheduleFirstAiMessage(matchId, targetProfile, false, get, set);
+    }
   },
 
   swipeProfile: (profileId, direction) => {
@@ -432,6 +527,8 @@ export const useDatingStore = create<DatingState>((set, get) => ({
     const targetProfile = state.profilesQueue.find((p) => p.id === profileId);
     if (!targetProfile) return;
 
+    const now = Date.now();
+    const isFastSwipe = state.lastSwipeAt > 0 && now - state.lastSwipeAt < 1400;
     const remainingQueue = state.profilesQueue.filter((p) => p.id !== profileId);
     const updatedHistory = [
       ...state.swipedHistory,
@@ -442,28 +539,81 @@ export const useDatingStore = create<DatingState>((set, get) => ({
       set({
         profilesQueue: remainingQueue,
         swipedHistory: updatedHistory,
+        consecutiveRightSwipes: 0,
+        lastSwipeAt: now,
       });
       return;
     }
 
-    // Mecânica Dupla de Match:
-    // 1) No primeiro Like (ou ~65% das vezes), acontece o Match Instantâneo na tela.
-    // 2) Nos demais Likes (~35%), o perfil vai para a lista de Matches Bloqueados ("Quem Curtiu Você"),
-    //    onde o usuário precisa do Plano VIP para revelar e conversar!
-    const rightSwipesCount = state.swipedHistory.filter(
-      (h) => h.direction === 'right'
-    ).length;
-    const isInstantMatch =
-      rightSwipesCount === 0 ||
-      ( rightSwipesCount !== 1 && Math.random() <= state.aiMatchProbability );
+    const newConsecutiveRights = state.consecutiveRightSwipes + 1;
+    const currentRightIndex =
+      state.swipedHistory.filter((h) => h.direction === 'right').length + 1;
 
-    if (!isInstantMatch) {
+    // Score comportamental (anti mass-liking + bônus se abriu a foto para ler bio/gostos)
+    const hasViewedProfile = state.viewedProfileIds.includes(targetProfile.id);
+    const isMassLiking = newConsecutiveRights >= 4 && isFastSwipe;
+
+    // 4 destinos possíveis para cada Like:
+    // 1) 'instant' -> Match Instantâneo (garantido entre o 3º e 7º like; depois ~20% ajustado pelo score)
+    // 2) 'delayed' -> Match Tardio assíncrono (aparece 15-45s depois enquanto navega)
+    // 3) 'vip_locked' -> Vai para a lista de Curtidas Bloqueadas (Plano Gold)
+    // 4) 'none' -> Vácuo natural (não deu match)
+    let outcome: 'instant' | 'delayed' | 'vip_locked' | 'none' = 'none';
+
+    if (currentRightIndex === state.firstInstantMatchTarget) {
+      outcome = 'instant';
+    } else if (currentRightIndex < state.firstInstantMatchTarget) {
+      // Antes de atingir o alvo (3º ao 7º like), sorteia apenas entre Tardio, VIP ou Sem Match
+      const roll = Math.random();
+      if (roll < 0.24) {
+        outcome = 'delayed';
+      } else if (roll < 0.48) {
+        outcome = 'vip_locked';
+      } else {
+        outcome = 'none';
+      }
+    } else {
+      // Após o primeiro match instantâneo, usa probabilidades realistas
+      let instantChance = targetProfile.matchRate ?? state.aiMatchProbability;
+      if (hasViewedProfile) instantChance += 0.14; // Bônus por ler o perfil
+      if (targetProfile.distance <= 4) instantChance += 0.06; // Bônus por proximidade
+      if (isMassLiking) instantChance *= 0.45; // Penalidade por sair dando Like sem olhar
+      instantChance = Math.min(0.55, Math.max(0.08, instantChance));
+
+      const delayedChance = isMassLiking ? 0.12 : 0.22;
+      const vipChance = 0.2;
+
+      const roll = Math.random();
+      if (roll < instantChance) {
+        outcome = 'instant';
+      } else if (roll < instantChance + delayedChance) {
+        outcome = 'delayed';
+      } else if (roll < instantChance + delayedChance + vipChance) {
+        outcome = 'vip_locked';
+      } else {
+        outcome = 'none';
+      }
+    }
+
+    if (outcome === 'none') {
+      set({
+        profilesQueue: remainingQueue,
+        swipedHistory: updatedHistory,
+        consecutiveRightSwipes: newConsecutiveRights,
+        lastSwipeAt: now,
+      });
+      return;
+    }
+
+    if (outcome === 'vip_locked') {
       const alreadyInLocked = state.lockedLikes.some(
         (p) => p.id === targetProfile.id
       );
       set({
         profilesQueue: remainingQueue,
         swipedHistory: updatedHistory,
+        consecutiveRightSwipes: newConsecutiveRights,
+        lastSwipeAt: now,
         lockedLikes: alreadyInLocked
           ? state.lockedLikes
           : [targetProfile, ...state.lockedLikes],
@@ -471,6 +621,48 @@ export const useDatingStore = create<DatingState>((set, get) => ({
       return;
     }
 
+    if (outcome === 'delayed') {
+      set({
+        profilesQueue: remainingQueue,
+        swipedHistory: updatedHistory,
+        consecutiveRightSwipes: newConsecutiveRights,
+        lastSwipeAt: now,
+      });
+
+      // Match Tardio: surge de forma orgânica entre 15 e 45 segundos depois
+      const delayedMatchMs = Math.floor(15000 + Math.random() * 30000);
+      setTimeout(() => {
+        const currentState = get();
+        const matchId = `match-${targetProfile.id}`;
+        if (currentState.matches.some((m) => m.id === matchId)) return;
+
+        const delayedMatch: Match = {
+          id: matchId,
+          profile: targetProfile,
+          matchedAt: 'Agora',
+          unreadCount: 0,
+          hasInteracted: false,
+        };
+
+        set((s) => ({
+          matches: [delayedMatch, ...s.matches],
+          // Só abre o modal se não houver outro modal de match aberto no momento
+          latestMatchedProfile: s.latestMatchedProfile ?? targetProfile,
+          messagesByMatchId: {
+            ...s.messagesByMatchId,
+            [matchId]: s.messagesByMatchId[matchId] || [],
+          },
+        }));
+
+        if (targetProfile.is_ai) {
+          scheduleFirstAiMessage(matchId, targetProfile, false, get, set);
+        }
+      }, delayedMatchMs);
+
+      return;
+    }
+
+    // Outcome === 'instant'
     const matchId = `match-${targetProfile.id}`;
     const alreadyMatched = state.matches.some((m) => m.id === matchId);
 
@@ -485,6 +677,8 @@ export const useDatingStore = create<DatingState>((set, get) => ({
     set({
       profilesQueue: remainingQueue,
       swipedHistory: updatedHistory,
+      consecutiveRightSwipes: newConsecutiveRights,
+      lastSwipeAt: now,
       matches: alreadyMatched ? state.matches : [newMatch, ...state.matches],
       latestMatchedProfile: targetProfile,
       messagesByMatchId: {
@@ -494,54 +688,7 @@ export const useDatingStore = create<DatingState>((set, get) => ({
     });
 
     if (targetProfile.is_ai && !alreadyMatched) {
-      set((s) => ({
-        typingByMatchId: { ...s.typingByMatchId, [matchId]: true },
-      }));
-
-      setTimeout(() => {
-        const currentMessages = get().messagesByMatchId[matchId] || [];
-        if (currentMessages.length > 0) {
-          set((s) => ({
-            typingByMatchId: { ...s.typingByMatchId, [matchId]: false },
-          }));
-          return;
-        }
-
-        const openingPool = targetProfile.ai_persona?.openingMessages || [
-          `Oi! Que bom que demos match ✨`,
-        ];
-        const openingText =
-          openingPool[Math.floor(Math.random() * openingPool.length)];
-
-        const openingMsg: Message = {
-          id: `msg-ai-open-${Date.now()}`,
-          matchId,
-          senderId: targetProfile.id,
-          text: openingText,
-          timestamp: formatTimeNow(),
-          status: 'delivered',
-          source: 'mock_ai',
-        };
-
-        const isViewingThisChat =
-          get().activeTab === 'chat' && get().selectedMatchId === matchId;
-
-        set((s) => ({
-          typingByMatchId: { ...s.typingByMatchId, [matchId]: false },
-          messagesByMatchId: {
-            ...s.messagesByMatchId,
-            [matchId]: [openingMsg],
-          },
-          matches: s.matches.map((m) =>
-            m.id === matchId
-              ? {
-                  ...m,
-                  unreadCount: isViewingThisChat ? 0 : m.unreadCount + 1,
-                }
-              : m
-          ),
-        }));
-      }, 2400);
+      scheduleFirstAiMessage(matchId, targetProfile, true, get, set);
     }
   },
 

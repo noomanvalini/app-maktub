@@ -212,6 +212,10 @@ export async function fetchProfilesFromGoogleSheet(
     const distanceParsed = parseFloat(
       getCol(row, 'distance', 'distancia', 'distância').replace(',', '.')
     );
+    const matchRateRaw = getCol(row, 'match_rate', 'chance_match');
+    const matchRateParsed = matchRateRaw
+      ? parseFloat(matchRateRaw.replace(',', '.'))
+      : NaN;
 
     const id = getCol(row, 'id') || `sheet-profile-${i}`;
     const occupation = getCol(row, 'occupation', 'cargo', 'profissao', 'profissão');
@@ -249,6 +253,10 @@ export async function fetchProfilesFromGoogleSheet(
       photos,
       distance: !isNaN(distanceParsed) ? distanceParsed : 3.0,
       is_ai: isAi,
+      matchRate:
+        !isNaN(matchRateParsed) && matchRateParsed >= 0 && matchRateParsed <= 1
+          ? matchRateParsed
+          : undefined,
       interests: interests.length > 0 ? interests : ['Conversas', 'Música', 'Café'],
       ai_persona: isAi
         ? {

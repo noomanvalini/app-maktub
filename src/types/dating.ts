@@ -11,6 +11,7 @@ export interface Profile {
   distance: number; // in km
   city?: string;
   is_ai: boolean;
+  matchRate?: number; // 0.0 a 1.0 (opcional, via planilha)
   occupation?: string;
   interests?: string[];
   ai_persona?: {
