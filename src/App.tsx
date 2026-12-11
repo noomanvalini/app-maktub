@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Flame,
@@ -8,7 +8,6 @@ import {
   RotateCcw,
   Sparkles,
   RefreshCw,
-  Webhook,
   SlidersHorizontal,
   UserCheck,
   MapPin,
@@ -25,6 +24,7 @@ import { OnboardingFlow } from './components/OnboardingFlow';
 import { LikesLockScreen } from './components/LikesLockScreen';
 import { PlansAndWalletModal } from './components/PlansAndWalletModal';
 import { ProfileDetailModal } from './components/ProfileDetailModal';
+import { SettingsModal } from './components/SettingsModal';
 import { Profile } from './types/dating';
 
 export const App: React.FC = () => {
@@ -43,6 +43,11 @@ export const App: React.FC = () => {
     messagesByMatchId,
     typingByMatchId,
     webhookConfig,
+    sheetUrl,
+    sheetSyncStatus,
+    sheetSyncMessage,
+    setSheetUrl,
+    syncProfilesFromSheet,
     completeRegistration,
     enterWithoutRegistration,
     reopenRegistration,
@@ -67,6 +72,13 @@ export const App: React.FC = () => {
   const [showWebhookModal, setShowWebhookModal] = useState(false);
   const [selectedProfileDetail, setSelectedProfileDetail] =
     useState<Profile | null>(null);
+
+  useEffect(() => {
+    if (sheetUrl && sheetUrl.trim() !== '') {
+      syncProfilesFromSheet(sheetUrl);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const totalUnread = matches.reduce((acc, m) => acc + m.unreadCount, 0);
   const topProfile = profilesQueue[0];
@@ -426,102 +438,18 @@ export const App: React.FC = () => {
           onDepositCoins={depositCoins}
         />
 
-        {/* Modal de Configuração de Webhook / Integração LLM (OpenAI) */}
-        <AnimatePresence>
-          {showWebhookModal && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D1117]/85 backdrop-blur-md"
-            >
-              <motion.div
-                initial={{ scale: 0.92, y: 12 }}
-                animate={{ scale: 1, y: 0 }}
-                exit={{ scale: 0.92, opacity: 0 }}
-                className="w-full max-w-sm rounded-3xl p-5 glass-olive border border-white/15 shadow-2xl"
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center gap-2">
-                    <Webhook className="w-4 h-4 text-[#8B5CF6]" />
-                    <h3 className="text-sm font-extrabold text-white">
-                      Motor IA & Webhook LLM
-                    </h3>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setShowWebhookModal(false)}
-                    className="p-1 rounded-lg text-white/60 hover:text-white"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-
-                <p className="text-xs text-white/70 leading-relaxed mb-4">
-                  Por padrão, os perfis com{' '}
-                  <code className="text-[#A78BFA]">is_ai: true</code> utilizam o
-                  simulador contextual integrado com delay realista de{' '}
-                  <strong>2 a 3 segundos</strong>. Você também pode ativar um
-                  Webhook externo ou a API da OpenAI abaixo:
-                </p>
-
-                <div className="space-y-3 text-left">
-                  <label className="flex items-center justify-between p-3 rounded-2xl bg-[#0D1117]/70 border border-white/10 cursor-pointer">
-                    <span className="text-xs font-semibold text-white">
-                      Habilitar Webhook / OpenAI Live
-                    </span>
-                    <input
-                      type="checkbox"
-                      checked={webhookConfig.enabled}
-                      onChange={(e) =>
-                        updateWebhookConfig({ enabled: e.target.checked })
-                      }
-                      className="w-4 h-4 accent-[#8B5CF6]"
-                    />
-                  </label>
-
-                  <div>
-                    <label className="block text-[11px] font-semibold text-white/70 mb-1">
-                      Endpoint URL (OpenAI ou Webhook Custom)
-                    </label>
-                    <input
-                      type="text"
-                      value={webhookConfig.endpointUrl}
-                      onChange={(e) =>
-                        updateWebhookConfig({ endpointUrl: e.target.value })
-                      }
-                      placeholder="https://api.openai.com/v1/chat/completions"
-                      className="w-full px-3 py-2 rounded-xl bg-[#0D1117] border border-white/15 text-xs text-white focus:border-[#8B5CF6] focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[11px] font-semibold text-white/70 mb-1">
-                      Bearer Token / OpenAI API Key (Opcional)
-                    </label>
-                    <input
-                      type="password"
-                      value={webhookConfig.apiKey}
-                      onChange={(e) =>
-                        updateWebhookConfig({ apiKey: e.target.value })
-                      }
-                      placeholder="sk-..."
-                      className="w-full px-3 py-2 rounded-xl bg-[#0D1117] border border-white/15 text-xs text-white focus:border-[#8B5CF6] focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setShowWebhookModal(false)}
-                  className="mt-5 w-full py-2.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-xs font-bold text-white shadow-[0_0_20px_rgba(139,92,246,0.4)] transition-all"
-                >
-                  Salvar & Voltar
-                </button>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Modal de Configurações (Google Sheets & Webhook LLM) */}
+        <SettingsModal
+          isOpen={showWebhookModal}
+          onClose={() => setShowWebhookModal(false)}
+          sheetUrl={sheetUrl}
+          sheetSyncStatus={sheetSyncStatus}
+          sheetSyncMessage={sheetSyncMessage}
+          onChangeSheetUrl={setSheetUrl}
+          onSyncSheet={() => syncProfilesFromSheet()}
+          webhookConfig={webhookConfig}
+          onUpdateWebhookConfig={updateWebhookConfig}
+        />
       </div>
     </div>
   );

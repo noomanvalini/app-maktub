@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { AI_PROFILES_SEED, LOCKED_LIKES_SEED } from '../data/aiProfilesSeed';
 import { generateAIChatResponse } from '../services/aiChatService';
+import { fetchProfilesFromGoogleSheet } from '../services/googleSheetsService';
 import {
   GiftItem,
   InterestFilter,
@@ -45,7 +46,17 @@ interface DatingState {
   // Configuração de Webhook / LLM (OpenAI ou endpoint customizado)
   webhookConfig: LLMWebhookConfig;
 
+  // Integração direta com Google Sheets
+  catalogProfiles: Profile[];
+  catalogLockedLikes: Profile[];
+  sheetUrl: string;
+  sheetSyncStatus: 'idle' | 'loading' | 'success' | 'error';
+  sheetSyncMessage: string | null;
+  sheetLastSyncedCount: number;
+
   // Actions
+  syncProfilesFromSheet: (url?: string) => Promise<void>;
+  setSheetUrl: (url: string) => void;
   completeRegistration: (data: Omit<UserRegistrationProfile, 'isRegistered'>) => void;
   enterWithoutRegistration: () => void;
   reopenRegistration: () => void;
@@ -71,15 +82,26 @@ const formatTimeNow = () =>
   new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
 function filterProfilesByPreferences(
+  catalog: Profile[],
   interestedIn: InterestFilter,
   searchRadiusKm: number
 ): Profile[] {
-  const byGender = AI_PROFILES_SEED.filter((p) =>
+  const byGender = catalog.filter((p) =>
     interestedIn === 'todos' ? true : p.gender === interestedIn
   );
   const byRadius = byGender.filter((p) => p.distance <= searchRadiusKm);
   return byRadius.length > 0 ? byRadius : byGender;
 }
+
+const STORAGE_SHEET_KEY = 'maktub_google_sheets_url';
+const getInitialSheetUrl = (): string => {
+  const envUrl = import.meta.env.VITE_GOOGLE_SHEETS_URL as string | undefined;
+  if (envUrl && envUrl.trim()) return envUrl.trim();
+  if (typeof window !== 'undefined') {
+    return window.localStorage.getItem(STORAGE_SHEET_KEY) || '';
+  }
+  return '';
+};
 
 const initialSeedMatchProfile = AI_PROFILES_SEED[6]; // Valentina Ríos (1.2km)
 const initialMatchId = `match-${initialSeedMatchProfile.id}`;
@@ -146,20 +168,99 @@ export const useDatingStore = create<DatingState>((set, get) => ({
     model: 'gpt-4o-mini',
   },
 
+  catalogProfiles: [...AI_PROFILES_SEED],
+  catalogLockedLikes: [...LOCKED_LIKES_SEED],
+  sheetUrl: getInitialSheetUrl(),
+  sheetSyncStatus: 'idle',
+  sheetSyncMessage: null,
+  sheetLastSyncedCount: 0,
+
+  setSheetUrl: (url) => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(STORAGE_SHEET_KEY, url.trim());
+    }
+    set({ sheetUrl: url });
+  },
+
+  syncProfilesFromSheet: async (customUrl) => {
+    const targetUrl = (customUrl ?? get().sheetUrl).trim();
+    if (!targetUrl) {
+      set({
+        sheetSyncStatus: 'error',
+        sheetSyncMessage: 'Cole o link da planilha do Google Sheets primeiro.',
+      });
+      return;
+    }
+
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(STORAGE_SHEET_KEY, targetUrl);
+    }
+
+    set({
+      sheetUrl: targetUrl,
+      sheetSyncStatus: 'loading',
+      sheetSyncMessage: 'Sincronizando perfis com o Google Sheets...',
+    });
+
+    try {
+      const result = await fetchProfilesFromGoogleSheet(targetUrl);
+      const state = get();
+      const discoveryCatalog =
+        result.discoveryProfiles.length > 0
+          ? result.discoveryProfiles
+          : result.lockedProfiles;
+
+      const filteredDiscovery = state.userProfile.isRegistered
+        ? filterProfilesByPreferences(
+            discoveryCatalog,
+            state.userProfile.interestedIn,
+            state.userProfile.searchRadiusKm
+          )
+        : discoveryCatalog;
+
+      const filteredLocked =
+        result.lockedProfiles.length > 0
+          ? result.lockedProfiles
+          : state.catalogLockedLikes;
+
+      set({
+        catalogProfiles: discoveryCatalog,
+        catalogLockedLikes: filteredLocked,
+        profilesQueue: filteredDiscovery,
+        lockedLikes: filteredLocked,
+        swipedHistory: [],
+        sheetSyncStatus: 'success',
+        sheetLastSyncedCount: result.totalLoaded,
+        sheetSyncMessage: `${result.totalLoaded} perfis carregados do Google Sheets!`,
+      });
+    } catch (err) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : 'Erro ao ler planilha do Google Sheets.';
+      set({
+        sheetSyncStatus: 'error',
+        sheetSyncMessage: message,
+      });
+    }
+  },
+
   completeRegistration: (data) => {
+    const { catalogProfiles, catalogLockedLikes } = get();
     const filteredQueue = filterProfilesByPreferences(
+      catalogProfiles,
       data.interestedIn,
       data.searchRadiusKm
     );
 
     const seedMatchCandidate =
-      filteredQueue[filteredQueue.length - 1] || AI_PROFILES_SEED[0];
+      filteredQueue[filteredQueue.length - 1] || catalogProfiles[0];
     const seedMatchId = `match-${seedMatchCandidate.id}`;
     const queueWithoutSeedMatch = filteredQueue.filter(
       (p) => p.id !== seedMatchCandidate.id
     );
 
-    const filteredLocked = LOCKED_LIKES_SEED.filter((p) =>
+    const filteredLocked = catalogLockedLikes.filter((p) =>
       data.interestedIn === 'todos' ? true : p.gender === data.interestedIn
     );
 
@@ -171,7 +272,7 @@ export const useDatingStore = create<DatingState>((set, get) => ({
       activeTab: 'discovery',
       selectedMatchId: null,
       lockedLikes:
-        filteredLocked.length > 0 ? filteredLocked : [...LOCKED_LIKES_SEED],
+        filteredLocked.length > 0 ? filteredLocked : [...catalogLockedLikes],
       profilesQueue:
         queueWithoutSeedMatch.length > 0
           ? queueWithoutSeedMatch
@@ -227,7 +328,7 @@ export const useDatingStore = create<DatingState>((set, get) => ({
       },
       activeTab: 'discovery',
       selectedMatchId: null,
-      profilesQueue: AI_PROFILES_SEED.filter(
+      profilesQueue: state.catalogProfiles.filter(
         (p) => p.id !== initialSeedMatchProfile.id
       ),
     }));
@@ -456,8 +557,9 @@ export const useDatingStore = create<DatingState>((set, get) => ({
   },
 
   resetDiscoveryQueue: () => {
-    const { userProfile, matches } = get();
+    const { userProfile, matches, catalogProfiles } = get();
     const filtered = filterProfilesByPreferences(
+      catalogProfiles,
       userProfile.interestedIn,
       userProfile.searchRadiusKm
     );
